@@ -1,0 +1,21 @@
+variable,VIF
+Cost_without_study,1.8484991441357483
+Family_background_Lower Middle class,1.5286109360529772
+Family_background_Rich class,1.4571130741603313
+Gender_Male,1.4147837349135524
+Living_style_Bachelor,1.3857833037293334
+Relationship_status_In a Relationship,1.3563496222747942
+Marital_status_Married,1.2804116419601603
+Age,1.2731918041224544
+Home_division_Khulna,1.2483136756489697
+Home_division_Rajshahi,1.2463694535058298
+Home_division_Sylhet,1.229409854735582
+Home_division_Chittagong,1.2007147177346051
+Home_division_Rangpur,1.1849537597184814
+Home_division_Mymensingh,1.1687795968033703
+Home_division_Barisal,1.166059518994002
+Current_semester,1.137496535564934
+Relationship_status_Complicated,1.076753187743618
+friend_circle_Yes,1.071088174629499
+Marital_status_Separated,1.0616581078497458
+CGPA,1.0303539534035309

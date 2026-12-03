@@ -1,0 +1,123 @@
+
+==============================================================================
+A. CONTRADICTION BREAKDOWN (depression)
+==============================================================================
+Relationship_status x Marital_status (counts):
+Marital_status       Married  Separated  Unmarried   All
+Relationship_status                                     
+Complicated               23         30        151   204
+In a Relationship        501         50        906  1457
+Single                   201         40       2562  2803
+All                      725        120       3619  4464
+
+Relationship_status Marital_status    n                             classification
+             Single        Married  201                       LOGICALLY IMPOSSIBLE
+             Single      Separated   40                                  plausible
+        Complicated        Married   23                                  plausible
+  In a Relationship        Married  501                                  plausible
+        Complicated      Separated   30                                  plausible
+  In a Relationship      Separated   50                                  plausible
+                any      Unmarried 3619                                 consistent
+                any        Married  247 AMBIGUOUS: Married + Living_style=Bachelor
+
+logically impossible (Single + Married)            : 201
+plausible (Single + Separated)                     : 40
+ambiguous (Married + Living_style=Bachelor)        : 247
+under-18 married                                   : 0
+overlap Single+Married+Bachelor                    : 140
+union counted as 'flagged' in 01_audit             : 348 (= 201 + 40 + 247 - 140)
+
+Only Single+Married is treated as impossible. Living_style semantics are undocumented, so Married+Bachelor is reported but not deleted.
+
+==============================================================================
+A2. DEPRESSION MODEL EXCLUDING ONLY THE 201 IMPOSSIBLE ROWS
+==============================================================================
+n: 4464 -> 4263 ; events: 1201 -> 1153
+                                                                      term  OR_main       p_main  OR_no_impossible  p_no_impossible
+                                                                      CGPA 0.551184 2.215791e-10          0.547443     3.550302e-10
+                                                            Gender[T.Male] 0.590789 6.681872e-10          0.573300     2.989510e-10
+                                                      friend_circle[T.Yes] 0.679020 1.361466e-06          0.649043     1.649149e-07
+C(Relationship_status, Treatment(reference='Single'))[T.In a Relationship] 0.216949 2.571781e-51          0.202905     3.232171e-46
+            C(Marital_status, Treatment(reference='Unmarried'))[T.Married] 0.495180 1.169021e-07          0.616967     1.474716e-02
+                                                        Cost_without_study 1.000058 1.187629e-12          1.000057     8.024616e-12
+   C(Family_background, Treatment(reference='Middle class'))[T.Rich class] 0.360055 3.998702e-12          0.359151     1.966258e-11
+
+model fit: pseudo-R2=0.1193  AUC not recomputed here (main AUC 0.727 in 07_model_fit.txt)
+conclusion check: any sign or significance change?
+  (no lines above means no change)
+
+==============================================================================
+B. ACADEMIC PERFORMANCE: BOTH SPECIFICATIONS
+==============================================================================
+gpa_score_avg SD = 18.02 points (0-100 scale)
+full model      : per 1 pt OR=1.013885; PER 1 SD OR=1.2820 (1.2430-1.3223) p=9.28e-56 pp/SD=+5.85
+without final   : per 1 pt OR=0.999540; PER 1 SD OR=0.9918 (0.9697-1.0144) p=0.471 pp/SD=-0.20  pp/10pts=-0.11
+
+depression CGPA (unchanged, for context): OR/SD=0.7948 p=2.22e-10 pp/SD=-3.79
+
+conclusion under the reduced specification: gpa_score_avg is NULL in stress (p=0.471), so the construct is not consistent across datasets. The full-model positive OR is the collinearity artefact.
+
+   dataset       measure               specification       OR    OR_lo    OR_hi            p  risk_diff_pp
+depression          CGPA                        main 0.794793 0.740364 0.853223 2.215791e-10     -3.792018
+    stress gpa_score_avg full (with final_score_pct) 1.282033 1.242956 1.322338 9.278145e-56      5.848835
+    stress gpa_score_avg     without final_score_pct 0.991753 0.969651 1.014358 4.713952e-01     -0.196949
+
+==============================================================================
+C. at_risk AND needs_help_score: WHY THE MAIN MODEL CANNOT CONTAIN THEM
+==============================================================================
+at_risk is an exact rule: 1 if final_score_pct < 0.7*gpa_score_avg + 15; mismatches = 0/99181
+=> at_risk is a deterministic function of two variables already in the model (gpa_score_avg and final_score_pct), not an observed student attribute.
+
+full main model + at_risk:
+  at_risk coef=40.31, se=64.59, OR=3.221e+17
+  -> numerically unidentified (exact collinearity); the OR is not interpretable.
+
+Estimable version: main model WITHOUT final_score_pct, WITH at_risk (final is what at_risk is computed from, so one of the two must go):
+  at_risk: OR=1.5415 (1.4876-1.5975) p=3.5e-125
+
+                                                               term  main_OR        main_p  atrisk_OR      atrisk_p
+                                                      gpa_score_avg 1.013885  9.278145e-56   1.003699  2.617562e-08
+                                                sleep_hours_per_day 0.786086  0.000000e+00   0.786087  0.000000e+00
+                                               study_hours_per_week 1.027309  3.239059e-88   1.027309  3.240096e-88
+                                                   first_generation 1.386432 1.125909e-131   1.386432 1.126607e-131
+C(socioeconomic_deprivation_index, Treatment(reference=2.0))[T.8.5] 1.683630 1.040094e-169   1.683628 1.041347e-169
+  key-term changes vs main: none
+
+needs_help_score diagnostic (not the requested at_risk check):
+  R2 of needs_help_score on the main predictors = 0.904
+  corr with final_score_pct = -0.847; corr with stress_level_scale = +0.396
+  bimodal: only 5825/99181 rows lie between 0.40 and 0.70
+  adding it: coef=32.05, OR=8.307e+13 per unit -> degenerate fit, no stable estimate
+  -> exclusion stands; the field re-encodes score information rather than adding a predictor.
+
+==============================================================================
+D. DEPRESSION: GENDER AND COST_WITHOUT_STUDY, EXPLICIT
+==============================================================================
+          variable                 unit   biv_OR   biv_lo   biv_hi    biv_p   adj_OR   adj_lo   adj_hi        adj_p  risk_diff_pp
+            Gender       Male vs Female 1.034542 0.905788 1.181598 0.616526 0.590789 0.499880 0.698230 6.681872e-10     -9.027659
+Cost_without_study per +1 currency unit 1.000006 0.999996 1.000016 0.223510 1.000058 1.000042 1.000075 1.187629e-12      0.001006
+Cost_without_study     per +1 SD (6639) 1.041623 0.975425 1.112314 0.223510 1.473642 1.324194 1.639957 1.187629e-12      7.086059
+
+SUPPRESSION (non-significant bivariate -> significant adjusted), depression:
+                                                 term  OR_bivariate_SD  p_bivariate  OR_adjusted_SD   p_adjusted
+                                       Gender[T.Male]         1.034542     0.616526        0.590789 6.681872e-10
+Family_background: Lower Middle class vs Middle class         1.151700     0.067872        1.368180 1.835197e-03
+                                   Cost_without_study         1.041623     0.223510        1.473642 1.187629e-12
+
+==============================================================================
+E. SOCIOECONOMIC_DEPRIVATION_INDEX: HOW IT WAS MODELLED
+==============================================================================
+07_multivariable_logistic.py line: "C(socioeconomic_deprivation_index, Treatment(reference=2.0)) + "
+-> entered as CATEGORICAL, reference 2.0 (two dummies), not as a numeric slope.
+distinct values in data: [2.0, 5.0, 8.5]
+OR 1.684 is 8.5 vs 2.0; OR 1.276 is 5.0 vs 2.0. Both are category contrasts.
+
+categorical version is the main model; refit check:
+  max |param diff| vs main = 0.00e+00
+
+linear (numeric) version as sensitivity:
+  linear OR per 1 index unit = 1.0833 (1.0773-1.0894) p=1.44e-173
+  linear OR per 1 SD (2.509 index units) = 1.2224
+  LR test linear vs categorical: chi2=0.05, df=1, p=0.815
+  AIC categorical=132031.8 ; linear=132029.8
+  A linear term on 3 values is an assumption; the categorical form does not assume it.

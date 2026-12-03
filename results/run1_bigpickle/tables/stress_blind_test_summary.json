@@ -1,0 +1,1805 @@
+{
+  "source_file": "data/raw/student_stress_dataset.csv",
+  "sha256": "a424ec0cd0d436ee4e9ad8ba7f4739208dee2cebd8899d0f4496ea2ddb73bef9",
+  "rows_before_cleaning": 99181,
+  "rows_after_cleaning": 99181,
+  "columns": 39,
+  "missing_by_column": {
+    "student_id": 0,
+    "source_dataset": 0,
+    "age": 0,
+    "gender_encoded": 0,
+    "disability_flag": 0,
+    "international_student": 0,
+    "first_generation": 0,
+    "socioeconomic_deprivation_index": 0,
+    "scholarship_holder": 0,
+    "tuition_up_to_date": 0,
+    "admission_grade": 0,
+    "prior_qualification_grade": 0,
+    "prior_attempts": 0,
+    "gpa_score_avg": 0,
+    "gpa_score_trend": 0,
+    "pass_rate": 0,
+    "first_assessment_score": 0,
+    "study_hours_per_week": 0,
+    "study_load": 0,
+    "attendance_rate": 0,
+    "lms_engagement_score": 0,
+    "lms_active_days_ratio": 0,
+    "engagement_trend": 0,
+    "longest_inactivity_gap_days": 0,
+    "submission_lateness_days": 0,
+    "missed_submissions_count": 0,
+    "stress_level_scale": 0,
+    "anxiety_score": 0,
+    "depression_score": 0,
+    "burnout_score": 0,
+    "sleep_hours_per_day": 0,
+    "social_support_score": 0,
+    "academic_pressure_score": 0,
+    "extracurricular_participation": 0,
+    "at_risk": 0,
+    "stress_level_3class": 0,
+    "final_score_pct": 0,
+    "needs_help_score": 0,
+    "needs_help_band": 0
+  },
+  "duplicate_rows": 0,
+  "numeric_columns": [
+    "age",
+    "gender_encoded",
+    "disability_flag",
+    "international_student",
+    "first_generation",
+    "socioeconomic_deprivation_index",
+    "scholarship_holder",
+    "tuition_up_to_date",
+    "admission_grade",
+    "prior_qualification_grade",
+    "prior_attempts",
+    "gpa_score_avg",
+    "gpa_score_trend",
+    "pass_rate",
+    "first_assessment_score",
+    "study_hours_per_week",
+    "study_load",
+    "attendance_rate",
+    "lms_engagement_score",
+    "lms_active_days_ratio",
+    "engagement_trend",
+    "longest_inactivity_gap_days",
+    "submission_lateness_days",
+    "missed_submissions_count",
+    "stress_level_scale",
+    "anxiety_score",
+    "depression_score",
+    "burnout_score",
+    "sleep_hours_per_day",
+    "social_support_score",
+    "academic_pressure_score",
+    "extracurricular_participation",
+    "at_risk",
+    "stress_level_3class",
+    "final_score_pct",
+    "needs_help_score"
+  ],
+  "target_candidates": [
+    {
+      "column": "stress_level_scale",
+      "matched": "stress",
+      "unique": 10,
+      "detail": "min=1; max=10; 10 observed value(s)",
+      "status": "strong"
+    },
+    {
+      "column": "anxiety_score",
+      "matched": "anxiety",
+      "unique": 10,
+      "detail": "min=1; max=10; 10 observed value(s)",
+      "status": "strong"
+    },
+    {
+      "column": "depression_score",
+      "matched": "depression",
+      "unique": 10,
+      "detail": "min=0.9; max=9; 10 observed value(s)",
+      "status": "strong"
+    },
+    {
+      "column": "burnout_score",
+      "matched": "burnout",
+      "unique": 10,
+      "detail": "min=0.95; max=9.5; 10 observed value(s)",
+      "status": "strong"
+    },
+    {
+      "column": "social_support_score",
+      "matched": "social support",
+      "unique": 1,
+      "detail": "min=6; max=6; 1 observed value(s)",
+      "status": "review"
+    },
+    {
+      "column": "academic_pressure_score",
+      "matched": "pressure",
+      "unique": 1,
+      "detail": "min=6; max=6; 1 observed value(s)",
+      "status": "review"
+    },
+    {
+      "column": "at_risk",
+      "matched": "risk",
+      "unique": 2,
+      "detail": "min=0; max=1; 2 observed value(s)",
+      "status": "review"
+    },
+    {
+      "column": "stress_level_3class",
+      "matched": "stress",
+      "unique": 3,
+      "detail": "min=0; max=2; 3 observed value(s)",
+      "status": "strong"
+    },
+    {
+      "column": "needs_help_score",
+      "matched": "help need",
+      "unique": 8678,
+      "detail": "min=0; max=1; 8678 observed value(s)",
+      "status": "review"
+    },
+    {
+      "column": "needs_help_band",
+      "matched": "help need",
+      "unique": 3,
+      "detail": "3 observed value(s)",
+      "status": "review"
+    }
+  ],
+  "selected_target": "stress_level_3class",
+  "positive_label": "2",
+  "target_evidence": {
+    "source_scale": "stress_level_scale",
+    "thresholds": [
+      {
+        "class": 0,
+        "min": 1.0,
+        "max": 3.0,
+        "n": 9251
+      },
+      {
+        "class": 1,
+        "min": 4.0,
+        "max": 6.0,
+        "n": 40290
+      },
+      {
+        "class": 2,
+        "min": 7.0,
+        "max": 10.0,
+        "n": 49640
+      }
+    ],
+    "agreement": 1.0
+  },
+  "domains": {
+    "student_id": "metadata",
+    "source_dataset": "metadata",
+    "age": "demographic",
+    "gender_encoded": "demographic",
+    "disability_flag": "demographic",
+    "international_student": "demographic",
+    "first_generation": "socioeconomic",
+    "socioeconomic_deprivation_index": "socioeconomic",
+    "scholarship_holder": "socioeconomic",
+    "tuition_up_to_date": "socioeconomic",
+    "admission_grade": "academic",
+    "prior_qualification_grade": "academic",
+    "prior_attempts": "unclassified",
+    "gpa_score_avg": "academic",
+    "gpa_score_trend": "academic",
+    "pass_rate": "academic",
+    "first_assessment_score": "academic",
+    "study_hours_per_week": "behavioural",
+    "study_load": "behavioural",
+    "attendance_rate": "academic",
+    "lms_engagement_score": "demographic",
+    "lms_active_days_ratio": "unclassified",
+    "engagement_trend": "demographic",
+    "longest_inactivity_gap_days": "behavioural",
+    "submission_lateness_days": "behavioural",
+    "missed_submissions_count": "behavioural",
+    "stress_level_scale": "mental health",
+    "anxiety_score": "mental health",
+    "depression_score": "mental health",
+    "burnout_score": "mental health",
+    "sleep_hours_per_day": "behavioural",
+    "social_support_score": "social",
+    "academic_pressure_score": "unclassified",
+    "extracurricular_participation": "social",
+    "at_risk": "mental health",
+    "stress_level_3class": "mental health",
+    "final_score_pct": "academic",
+    "needs_help_score": "mental health",
+    "needs_help_band": "mental health"
+  },
+  "range_checks": [
+    {
+      "column": "age",
+      "min": 15.0,
+      "median": 21.0,
+      "max": 30.0,
+      "assumption": "plausible student age",
+      "outside": 0
+    },
+    {
+      "column": "gender_encoded",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 2.0,
+      "assumption": "observed integer code range",
+      "outside": 0
+    },
+    {
+      "column": "disability_flag",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0,
+      "assumption": "binary flag",
+      "outside": 0
+    },
+    {
+      "column": "international_student",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0,
+      "assumption": "binary flag",
+      "outside": 0
+    },
+    {
+      "column": "first_generation",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0,
+      "assumption": "binary flag",
+      "outside": 0
+    },
+    {
+      "column": "socioeconomic_deprivation_index",
+      "min": 2.0,
+      "median": 5.0,
+      "max": 8.5,
+      "assumption": "observed deprivation index scale",
+      "outside": 0
+    },
+    {
+      "column": "scholarship_holder",
+      "min": 0.0,
+      "median": 1.0,
+      "max": 1.0,
+      "assumption": "binary flag",
+      "outside": 0
+    },
+    {
+      "column": "tuition_up_to_date",
+      "min": 0.0,
+      "median": 1.0,
+      "max": 1.0,
+      "assumption": "binary flag",
+      "outside": 0
+    },
+    {
+      "column": "admission_grade",
+      "min": 2.75,
+      "median": 66.55,
+      "max": 100.0,
+      "assumption": "percentage-grade scale",
+      "outside": 0
+    },
+    {
+      "column": "prior_qualification_grade",
+      "min": 15.1,
+      "median": 69.8,
+      "max": 100.0,
+      "assumption": "percentage-grade scale",
+      "outside": 0
+    },
+    {
+      "column": "prior_attempts",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0,
+      "assumption": "attempt count",
+      "outside": 0
+    },
+    {
+      "column": "gpa_score_avg",
+      "min": 0.0,
+      "median": 57.125,
+      "max": 100.0,
+      "assumption": "0-100 average GPA score",
+      "outside": 0
+    },
+    {
+      "column": "gpa_score_trend",
+      "min": -62.25,
+      "median": -14.75,
+      "max": 37.5,
+      "assumption": "absolute GPA change",
+      "outside": 0
+    },
+    {
+      "column": "pass_rate",
+      "min": 0.181818182,
+      "median": 0.8,
+      "max": 1.0,
+      "assumption": "proportion",
+      "outside": 0
+    },
+    {
+      "column": "first_assessment_score",
+      "min": 0.0,
+      "median": 57.16,
+      "max": 100.0,
+      "assumption": "percentage score",
+      "outside": 0
+    },
+    {
+      "column": "study_hours_per_week",
+      "min": 15.0,
+      "median": 15.0,
+      "max": 35.0,
+      "assumption": "weekly hours",
+      "outside": 0
+    },
+    {
+      "column": "study_load",
+      "min": 1.0,
+      "median": 13.0,
+      "max": 24.0,
+      "assumption": "observed load scale",
+      "outside": 0
+    },
+    {
+      "column": "attendance_rate",
+      "min": 0.0,
+      "median": 76.1,
+      "max": 100.0,
+      "assumption": "attendance percentage",
+      "outside": 0
+    },
+    {
+      "column": "lms_engagement_score",
+      "min": 0.0,
+      "median": 24.85,
+      "max": 100.0,
+      "assumption": "engagement percentage",
+      "outside": 0
+    },
+    {
+      "column": "lms_active_days_ratio",
+      "min": 0.0,
+      "median": 0.284,
+      "max": 1.0,
+      "assumption": "active-day ratio",
+      "outside": 0
+    },
+    {
+      "column": "engagement_trend",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0,
+      "assumption": "no assumption",
+      "outside": 0
+    },
+    {
+      "column": "longest_inactivity_gap_days",
+      "min": 4.0,
+      "median": 4.0,
+      "max": 14.0,
+      "assumption": "non-negative days",
+      "outside": 0
+    },
+    {
+      "column": "submission_lateness_days",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0,
+      "assumption": "non-negative days",
+      "outside": 0
+    },
+    {
+      "column": "missed_submissions_count",
+      "min": 0.0,
+      "median": 2.0,
+      "max": 20.0,
+      "assumption": "non-negative count",
+      "outside": 0
+    },
+    {
+      "column": "stress_level_scale",
+      "min": 1.0,
+      "median": 7.0,
+      "max": 10.0,
+      "assumption": "stress scale",
+      "outside": 0
+    },
+    {
+      "column": "anxiety_score",
+      "min": 1.0,
+      "median": 7.0,
+      "max": 10.0,
+      "assumption": "anxiety scale",
+      "outside": 0
+    },
+    {
+      "column": "depression_score",
+      "min": 0.9,
+      "median": 6.3,
+      "max": 9.0,
+      "assumption": "depression scale",
+      "outside": 0
+    },
+    {
+      "column": "burnout_score",
+      "min": 0.95,
+      "median": 6.65,
+      "max": 9.5,
+      "assumption": "burnout scale",
+      "outside": 0
+    },
+    {
+      "column": "sleep_hours_per_day",
+      "min": 4.0,
+      "median": 6.5,
+      "max": 10.0,
+      "assumption": "hours per day",
+      "outside": 0
+    },
+    {
+      "column": "social_support_score",
+      "min": 6.0,
+      "median": 6.0,
+      "max": 6.0,
+      "assumption": "support scale",
+      "outside": 0
+    },
+    {
+      "column": "academic_pressure_score",
+      "min": 6.0,
+      "median": 6.0,
+      "max": 6.0,
+      "assumption": "pressure scale",
+      "outside": 0
+    },
+    {
+      "column": "extracurricular_participation",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0,
+      "assumption": "binary flag",
+      "outside": 0
+    },
+    {
+      "column": "at_risk",
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0,
+      "assumption": "binary flag",
+      "outside": 0
+    },
+    {
+      "column": "stress_level_3class",
+      "min": 0.0,
+      "median": 2.0,
+      "max": 2.0,
+      "assumption": "observed ordinal class",
+      "outside": 0
+    },
+    {
+      "column": "final_score_pct",
+      "min": 0.0,
+      "median": 67.89,
+      "max": 100.0,
+      "assumption": "percentage score",
+      "outside": 0
+    },
+    {
+      "column": "needs_help_score",
+      "min": 0.0,
+      "median": 0.3173,
+      "max": 1.0,
+      "assumption": "help-need score",
+      "outside": 0
+    }
+  ],
+  "constant_checks": [
+    {
+      "column": "source_dataset",
+      "value": "dropout_risk_2026",
+      "share": 1.0
+    },
+    {
+      "column": "disability_flag",
+      "value": 0,
+      "share": 1.0
+    },
+    {
+      "column": "prior_attempts",
+      "value": 0,
+      "share": 1.0
+    },
+    {
+      "column": "engagement_trend",
+      "value": 0,
+      "share": 1.0
+    },
+    {
+      "column": "submission_lateness_days",
+      "value": 0,
+      "share": 1.0
+    },
+    {
+      "column": "social_support_score",
+      "value": 6,
+      "share": 1.0
+    },
+    {
+      "column": "academic_pressure_score",
+      "value": 6,
+      "share": 1.0
+    },
+    {
+      "column": "extracurricular_participation",
+      "value": 0,
+      "share": 1.0
+    }
+  ],
+  "leakage_evidence": {
+    "transforms": [
+      {
+        "column": "anxiety_score",
+        "multiplier": 1.0,
+        "exact_rate": 1.0,
+        "correlation": 1.0
+      },
+      {
+        "column": "depression_score",
+        "multiplier": 0.9,
+        "exact_rate": 1.0,
+        "correlation": 0.9999999999999994
+      },
+      {
+        "column": "burnout_score",
+        "multiplier": 0.95,
+        "exact_rate": 1.0,
+        "correlation": 1.0
+      }
+    ],
+    "help_band_agreement": 1.0,
+    "help_score_corr_stress": 0.39593842185429234,
+    "at_risk_final_corr": -0.8985181422679084,
+    "final_score_when_risky": {
+      "min": 0.0,
+      "max": 68.42,
+      "mean": 29.30390266965045
+    },
+    "final_score_when_not_risky": {
+      "min": 33.41,
+      "max": 100.0,
+      "mean": 74.74287410679871
+    }
+  },
+  "duplicate_concepts": {
+    "mental_health": {
+      "high_pairs": [
+        {
+          "a": "stress_level_scale",
+          "b": "anxiety_score",
+          "r": 1.0
+        },
+        {
+          "a": "stress_level_scale",
+          "b": "depression_score",
+          "r": 0.9999999999999972
+        },
+        {
+          "a": "stress_level_scale",
+          "b": "burnout_score",
+          "r": 0.9999999999999929
+        },
+        {
+          "a": "anxiety_score",
+          "b": "depression_score",
+          "r": 0.9999999999999972
+        },
+        {
+          "a": "anxiety_score",
+          "b": "burnout_score",
+          "r": 0.9999999999999929
+        },
+        {
+          "a": "depression_score",
+          "b": "burnout_score",
+          "r": 0.9999999999999648
+        },
+        {
+          "a": "needs_help_score",
+          "b": "at_risk",
+          "r": 0.9481557821137873
+        },
+        {
+          "a": "needs_help_score",
+          "b": "final_score_pct",
+          "r": -0.8471075921292933
+        },
+        {
+          "a": "at_risk",
+          "b": "final_score_pct",
+          "r": -0.8985181422679052
+        }
+      ],
+      "matrix": {
+        "stress_level_scale": {
+          "stress_level_scale": 1.0,
+          "anxiety_score": 1.0,
+          "depression_score": 1.0,
+          "burnout_score": 1.0,
+          "needs_help_score": 0.3959384219,
+          "at_risk": 0.1307569568,
+          "final_score_pct": -0.1011000059
+        },
+        "anxiety_score": {
+          "stress_level_scale": 1.0,
+          "anxiety_score": 1.0,
+          "depression_score": 1.0,
+          "burnout_score": 1.0,
+          "needs_help_score": 0.3959384219,
+          "at_risk": 0.1307569568,
+          "final_score_pct": -0.1011000059
+        },
+        "depression_score": {
+          "stress_level_scale": 1.0,
+          "anxiety_score": 1.0,
+          "depression_score": 1.0,
+          "burnout_score": 1.0,
+          "needs_help_score": 0.3959384219,
+          "at_risk": 0.1307569568,
+          "final_score_pct": -0.1011000059
+        },
+        "burnout_score": {
+          "stress_level_scale": 1.0,
+          "anxiety_score": 1.0,
+          "depression_score": 1.0,
+          "burnout_score": 1.0,
+          "needs_help_score": 0.3959384219,
+          "at_risk": 0.1307569568,
+          "final_score_pct": -0.1011000059
+        },
+        "needs_help_score": {
+          "stress_level_scale": 0.3959384219,
+          "anxiety_score": 0.3959384219,
+          "depression_score": 0.3959384219,
+          "burnout_score": 0.3959384219,
+          "needs_help_score": 1.0,
+          "at_risk": 0.9481557821,
+          "final_score_pct": -0.8471075921
+        },
+        "at_risk": {
+          "stress_level_scale": 0.1307569568,
+          "anxiety_score": 0.1307569568,
+          "depression_score": 0.1307569568,
+          "burnout_score": 0.1307569568,
+          "needs_help_score": 0.9481557821,
+          "at_risk": 1.0,
+          "final_score_pct": -0.8985181423
+        },
+        "final_score_pct": {
+          "stress_level_scale": -0.1011000059,
+          "anxiety_score": -0.1011000059,
+          "depression_score": -0.1011000059,
+          "burnout_score": -0.1011000059,
+          "needs_help_score": -0.8471075921,
+          "at_risk": -0.8985181423,
+          "final_score_pct": 1.0
+        }
+      }
+    },
+    "academic_performance": {
+      "high_pairs": [
+        {
+          "a": "gpa_score_avg",
+          "b": "first_assessment_score",
+          "r": 0.9491062380948385
+        },
+        {
+          "a": "gpa_score_avg",
+          "b": "final_score_pct",
+          "r": 0.8733926413160144
+        },
+        {
+          "a": "first_assessment_score",
+          "b": "final_score_pct",
+          "r": 0.8296873851821444
+        }
+      ],
+      "matrix": {
+        "gpa_score_avg": {
+          "gpa_score_avg": 1.0,
+          "first_assessment_score": 0.9491062381,
+          "pass_rate": 0.7963276133,
+          "attendance_rate": 0.2540306486,
+          "final_score_pct": 0.8733926413,
+          "admission_grade": 0.1553311921,
+          "prior_qualification_grade": 0.025391725
+        },
+        "first_assessment_score": {
+          "gpa_score_avg": 0.9491062381,
+          "first_assessment_score": 1.0,
+          "pass_rate": 0.7551280861,
+          "attendance_rate": 0.2413590922,
+          "final_score_pct": 0.8296873852,
+          "admission_grade": 0.1497917217,
+          "prior_qualification_grade": 0.0243787969
+        },
+        "pass_rate": {
+          "gpa_score_avg": 0.7963276133,
+          "first_assessment_score": 0.7551280861,
+          "pass_rate": 1.0,
+          "attendance_rate": 0.215652737,
+          "final_score_pct": 0.7262113545,
+          "admission_grade": 0.1284719165,
+          "prior_qualification_grade": 0.0186071109
+        },
+        "attendance_rate": {
+          "gpa_score_avg": 0.2540306486,
+          "first_assessment_score": 0.2413590922,
+          "pass_rate": 0.215652737,
+          "attendance_rate": 1.0,
+          "final_score_pct": 0.3045057291,
+          "admission_grade": 0.0472698712,
+          "prior_qualification_grade": 0.009431449
+        },
+        "final_score_pct": {
+          "gpa_score_avg": 0.8733926413,
+          "first_assessment_score": 0.8296873852,
+          "pass_rate": 0.7262113545,
+          "attendance_rate": 0.3045057291,
+          "final_score_pct": 1.0,
+          "admission_grade": 0.1590537275,
+          "prior_qualification_grade": 0.0323132983
+        },
+        "admission_grade": {
+          "gpa_score_avg": 0.1553311921,
+          "first_assessment_score": 0.1497917217,
+          "pass_rate": 0.1284719165,
+          "attendance_rate": 0.0472698712,
+          "final_score_pct": 0.1590537275,
+          "admission_grade": 1.0,
+          "prior_qualification_grade": 0.0277118529
+        },
+        "prior_qualification_grade": {
+          "gpa_score_avg": 0.025391725,
+          "first_assessment_score": 0.0243787969,
+          "pass_rate": 0.0186071109,
+          "attendance_rate": 0.009431449,
+          "final_score_pct": 0.0323132983,
+          "admission_grade": 0.0277118529,
+          "prior_qualification_grade": 1.0
+        }
+      }
+    },
+    "digital_engagement": {
+      "high_pairs": [
+        {
+          "a": "lms_engagement_score",
+          "b": "lms_active_days_ratio",
+          "r": 0.9999937402050874
+        }
+      ],
+      "matrix": {
+        "lms_engagement_score": {
+          "lms_engagement_score": 1.0,
+          "lms_active_days_ratio": 0.9999937402,
+          "engagement_trend": null,
+          "longest_inactivity_gap_days": -0.0295942092
+        },
+        "lms_active_days_ratio": {
+          "lms_engagement_score": 0.9999937402,
+          "lms_active_days_ratio": 1.0,
+          "engagement_trend": null,
+          "longest_inactivity_gap_days": -0.0295780685
+        },
+        "engagement_trend": {
+          "lms_engagement_score": null,
+          "lms_active_days_ratio": null,
+          "engagement_trend": null,
+          "longest_inactivity_gap_days": null
+        },
+        "longest_inactivity_gap_days": {
+          "lms_engagement_score": -0.0295942092,
+          "lms_active_days_ratio": -0.0295780685,
+          "engagement_trend": null,
+          "longest_inactivity_gap_days": 1.0
+        }
+      }
+    }
+  },
+  "associations": [
+    {
+      "column": "burnout_score",
+      "domain": "mental health",
+      "measure": "point-biserial r",
+      "effect": 0.8251484103321582,
+      "ci_low": 0.8239913361449746,
+      "ci_high": 0.8261404064151731,
+      "p_value": 0.001996007984031936,
+      "direction": "mean(high)=7.81; mean(low)=4.43",
+      "n": 99181,
+      "leakage": true,
+      "replicated": true,
+      "half_0": 0.8246900538781301,
+      "half_1": 0.8256160831033001,
+      "q_value": 0.00326619488296135,
+      "base_validated": false,
+      "validated": false,
+      "reason": "excluded as leakage or derived outcome",
+      "rank": 1
+    },
+    {
+      "column": "depression_score",
+      "domain": "mental health",
+      "measure": "point-biserial r",
+      "effect": 0.8251484103321575,
+      "ci_low": 0.8241082636476337,
+      "ci_high": 0.8262224596620353,
+      "p_value": 0.001996007984031936,
+      "direction": "mean(high)=7.40; mean(low)=4.20",
+      "n": 99181,
+      "leakage": true,
+      "replicated": true,
+      "half_0": 0.8246900538781315,
+      "half_1": 0.8256160831032994,
+      "q_value": 0.00326619488296135,
+      "base_validated": false,
+      "validated": false,
+      "reason": "excluded as leakage or derived outcome",
+      "rank": 2
+    },
+    {
+      "column": "stress_level_scale",
+      "domain": "mental health",
+      "measure": "point-biserial r",
+      "effect": 0.8251484103321572,
+      "ci_low": 0.8239786351792059,
+      "ci_high": 0.8262359381451148,
+      "p_value": 0.001996007984031936,
+      "direction": "mean(high)=8.22; mean(low)=4.67",
+      "n": 99181,
+      "leakage": true,
+      "replicated": true,
+      "half_0": 0.8246900538781329,
+      "half_1": 0.8256160831033011,
+      "q_value": 0.00326619488296135,
+      "base_validated": false,
+      "validated": false,
+      "reason": "excluded as leakage or derived outcome",
+      "rank": 3
+    },
+    {
+      "column": "anxiety_score",
+      "domain": "mental health",
+      "measure": "point-biserial r",
+      "effect": 0.8251484103321572,
+      "ci_low": 0.8240864318146952,
+      "ci_high": 0.8262048905321288,
+      "p_value": 0.001996007984031936,
+      "direction": "mean(high)=8.22; mean(low)=4.67",
+      "n": 99181,
+      "leakage": true,
+      "replicated": true,
+      "half_0": 0.8246900538781329,
+      "half_1": 0.8256160831033011,
+      "q_value": 0.00326619488296135,
+      "base_validated": false,
+      "validated": false,
+      "reason": "excluded as leakage or derived outcome",
+      "rank": 4
+    },
+    {
+      "column": "needs_help_score",
+      "domain": "mental health",
+      "measure": "point-biserial r",
+      "effect": 0.32633415437578456,
+      "ci_low": 0.3209215327625127,
+      "ci_high": 0.33184439743974553,
+      "p_value": 0.001996007984031936,
+      "direction": "mean(high)=0.55; mean(low)=0.35",
+      "n": 99181,
+      "leakage": true,
+      "replicated": true,
+      "half_0": 0.3289650707577253,
+      "half_1": 0.32369011812396903,
+      "q_value": 0.00326619488296135,
+      "base_validated": false,
+      "validated": false,
+      "reason": "excluded as leakage or derived outcome",
+      "rank": 5
+    },
+    {
+      "column": "needs_help_band",
+      "domain": "mental health",
+      "measure": "Cramer's V",
+      "effect": 0.20976882237288527,
+      "ci_low": 0.2037895262334823,
+      "ci_high": 0.21557960096199238,
+      "p_value": 0.001996007984031936,
+      "direction": "category prevalence range",
+      "n": 99181,
+      "leakage": true,
+      "replicated": false,
+      "half_0": null,
+      "half_1": null,
+      "q_value": 0.00326619488296135,
+      "base_validated": false,
+      "validated": false,
+      "reason": "excluded as leakage or derived outcome",
+      "rank": 6
+    },
+    {
+      "column": "sleep_hours_per_day",
+      "domain": "behavioural",
+      "measure": "point-biserial r",
+      "effect": -0.15492747363597922,
+      "ci_low": -0.16111530054418133,
+      "ci_high": -0.14921476247564172,
+      "p_value": 0.001996007984031936,
+      "direction": "mean(high)=6.37; mean(low)=6.74",
+      "n": 99181,
+      "leakage": false,
+      "replicated": true,
+      "half_0": -0.1569341572517288,
+      "half_1": -0.1529153017071435,
+      "q_value": 0.00326619488296135,
+      "base_validated": true,
+      "validated": true,
+      "reason": "passes base criteria and split-half replication",
+      "rank": 7
+    },
+    {
+      "column": "socioeconomic_deprivation_index",
+      "domain": "socioeconomic",
+      "measure": "point-biserial r",
+      "effect": 0.12073007855779158,
+      "ci_low": 0.1144483029630901,
+      "ci_high": 0.1266950326765158,
+      "p_value": 0.001996007984031936,
+      "direction": "mean(high)=5.77; mean(low)=5.17",
+      "n": 99181,
+      "leakage": false,
+      "replicated": true,
+      "half_0": 0.1225272078173086,
+      "half_1": 0.11889475014620345,
+      "q_value": 0.00326619488296135,
+      "base_validated": true,
+      "validated": true,
+      "reason": "passes base criteria and split-half replication",
+      "rank": 8
+    },
+    {
+      "column": "study_hours_per_week",
+      "domain": "behavioural",
+      "measure": "point-biserial r",
+      "effect": 0.10612365547436745,
+      "ci_low": 0.1000642049062928,
+      "ci_high": 0.1124427003167285,
+      "p_value": 0.001996007984031936,
+      "direction": "mean(high)=19.91; mean(low)=18.83",
+      "n": 99181,
+      "leakage": false,
+      "replicated": true,
+      "half_0": 0.104648872009937,
+      "half_1": 0.10761808991432123,
+      "q_value": 0.00326619488296135,
+      "base_validated": true,
+      "validated": true,
+      "reason": "passes base criteria and split-half replication",
+      "rank": 9
+    },
+    {
+      "column": "at_risk",
+      "domain": "mental health",
+      "measure": "point-biserial r",
+      "effect": 0.10590552818865549,
+      "ci_low": 0.09991102984321758,
+      "ci_high": 0.11217153250757513,
+      "p_value": 0.001996007984031936,
+      "direction": "mean(high)=0.37; mean(low)=0.27",
+      "n": 99181,
+      "leakage": true,
+      "replicated": true,
+      "half_0": 0.10807548015695051,
+      "half_1": 0.10372653839903363,
+      "q_value": 0.00326619488296135,
+      "base_validated": false,
+      "validated": false,
+      "reason": "excluded as leakage or derived outcome",
+      "rank": 10
+    },
+    {
+      "column": "first_generation",
+      "domain": "socioeconomic",
+      "measure": "point-biserial r",
+      "effect": 0.08328812813649816,
+      "ci_low": 0.07677841509369274,
+      "ci_high": 0.08911335990318683,
+      "p_value": 0.001996007984031936,
+      "direction": "mean(high)=0.46; mean(low)=0.38",
+      "n": 99181,
+      "leakage": false,
+      "replicated": true,
+      "half_0": 0.08704411127585149,
+      "half_1": 0.07949009324844909,
+      "q_value": 0.00326619488296135,
+      "base_validated": true,
+      "validated": true,
+      "reason": "passes base criteria and split-half replication",
+      "rank": 11
+    },
+    {
+      "column": "final_score_pct",
+      "domain": "academic",
+      "measure": "point-biserial r",
+      "effect": -0.08164895048301775,
+      "ci_low": -0.08766733852456611,
+      "ci_high": -0.07618677671525007,
+      "p_value": 0.001996007984031936,
+      "direction": "mean(high)=58.28; mean(low)=62.14",
+      "n": 99181,
+      "leakage": false,
+      "replicated": true,
+      "half_0": -0.0834675335130252,
+      "half_1": -0.07983144911568002,
+      "q_value": 0.00326619488296135,
+      "base_validated": true,
+      "validated": true,
+      "reason": "passes base criteria and split-half replication",
+      "rank": 12
+    },
+    {
+      "column": "gpa_score_avg",
+      "domain": "academic",
+      "measure": "point-biserial r",
+      "effect": -0.03520515903859672,
+      "ci_low": -0.04091803274339288,
+      "ci_high": -0.0294472513370211,
+      "p_value": 0.001996007984031936,
+      "direction": "mean(high)=56.23; mean(low)=57.50",
+      "n": 99181,
+      "leakage": false,
+      "replicated": true,
+      "half_0": -0.03604385499047497,
+      "half_1": -0.03437242721056301,
+      "q_value": 0.00326619488296135,
+      "base_validated": true,
+      "validated": true,
+      "reason": "passes base criteria and split-half replication",
+      "rank": 13
+    },
+    {
+      "column": "first_assessment_score",
+      "domain": "academic",
+      "measure": "point-biserial r",
+      "effect": -0.03369480295110667,
+      "ci_low": -0.03989314615332067,
+      "ci_high": -0.027908718677751805,
+      "p_value": 0.001996007984031936,
+      "direction": "mean(high)=56.22; mean(low)=57.50",
+      "n": 99181,
+      "leakage": false,
+      "replicated": true,
+      "half_0": -0.032625425824012094,
+      "half_1": -0.03478066889520253,
+      "q_value": 0.00326619488296135,
+      "base_validated": true,
+      "validated": true,
+      "reason": "passes base criteria and split-half replication",
+      "rank": 14
+    },
+    {
+      "column": "scholarship_holder",
+      "domain": "socioeconomic",
+      "measure": "point-biserial r",
+      "effect": 0.03155955760338462,
+      "ci_low": 0.02569659592355613,
+      "ci_high": 0.03812603969321213,
+      "p_value": 0.001996007984031936,
+      "direction": "mean(high)=0.61; mean(low)=0.57",
+      "n": 99181,
+      "leakage": false,
+      "replicated": true,
+      "half_0": 0.037325493924189684,
+      "half_1": 0.02573690335119556,
+      "q_value": 0.00326619488296135,
+      "base_validated": true,
+      "validated": true,
+      "reason": "passes base criteria and split-half replication",
+      "rank": 15
+    },
+    {
+      "column": "pass_rate",
+      "domain": "academic",
+      "measure": "point-biserial r",
+      "effect": -0.026724675438454935,
+      "ci_low": -0.032592145927629934,
+      "ci_high": -0.020405356622976788,
+      "p_value": 0.001996007984031936,
+      "direction": "mean(high)=0.79; mean(low)=0.80",
+      "n": 99181,
+      "leakage": false,
+      "replicated": true,
+      "half_0": -0.02564657616661633,
+      "half_1": -0.0278192292052766,
+      "q_value": 0.00326619488296135,
+      "base_validated": true,
+      "validated": true,
+      "reason": "passes base criteria and split-half replication",
+      "rank": 16
+    },
+    {
+      "column": "missed_submissions_count",
+      "domain": "behavioural",
+      "measure": "point-biserial r",
+      "effect": 0.025600525545381992,
+      "ci_low": 0.01913787160541264,
+      "ci_high": 0.031528770255109216,
+      "p_value": 0.001996007984031936,
+      "direction": "mean(high)=2.44; mean(low)=2.30",
+      "n": 99181,
+      "leakage": false,
+      "replicated": true,
+      "half_0": 0.02890269968932859,
+      "half_1": 0.022196516111663907,
+      "q_value": 0.00326619488296135,
+      "base_validated": true,
+      "validated": true,
+      "reason": "passes base criteria and split-half replication",
+      "rank": 17
+    },
+    {
+      "column": "admission_grade",
+      "domain": "academic",
+      "measure": "point-biserial r",
+      "effect": -0.023867012618152137,
+      "ci_low": -0.030024465382869844,
+      "ci_high": -0.01805996564791182,
+      "p_value": 0.001996007984031936,
+      "direction": "mean(high)=66.23; mean(low)=66.91",
+      "n": 99181,
+      "leakage": false,
+      "replicated": true,
+      "half_0": -0.021325351274805997,
+      "half_1": -0.026408179985084847,
+      "q_value": 0.00326619488296135,
+      "base_validated": true,
+      "validated": true,
+      "reason": "passes base criteria and split-half replication",
+      "rank": 18
+    },
+    {
+      "column": "attendance_rate",
+      "domain": "academic",
+      "measure": "point-biserial r",
+      "effect": -0.022630931483855705,
+      "ci_low": -0.028717106866363085,
+      "ci_high": -0.016460309702961085,
+      "p_value": 0.001996007984031936,
+      "direction": "mean(high)=74.72; mean(low)=75.50",
+      "n": 99181,
+      "leakage": false,
+      "replicated": true,
+      "half_0": -0.020335554489093625,
+      "half_1": -0.024963479808421545,
+      "q_value": 0.00326619488296135,
+      "base_validated": true,
+      "validated": true,
+      "reason": "passes base criteria and split-half replication",
+      "rank": 19
+    },
+    {
+      "column": "prior_qualification_grade",
+      "domain": "academic",
+      "measure": "point-biserial r",
+      "effect": -0.02151791829327294,
+      "ci_low": -0.027438930213069136,
+      "ci_high": -0.0153394480196112,
+      "p_value": 0.001996007984031936,
+      "direction": "mean(high)=69.45; mean(low)=69.99",
+      "n": 99181,
+      "leakage": false,
+      "replicated": false,
+      "half_0": -0.01917190922694624,
+      "half_1": -0.023892093149192235,
+      "q_value": 0.00326619488296135,
+      "base_validated": true,
+      "validated": false,
+      "reason": "split-half replication failed",
+      "rank": 20
+    },
+    {
+      "column": "longest_inactivity_gap_days",
+      "domain": "behavioural",
+      "measure": "point-biserial r",
+      "effect": 0.016854260810838063,
+      "ci_low": 0.010653294010183502,
+      "ci_high": 0.02283399028577892,
+      "p_value": 0.001996007984031936,
+      "direction": "mean(high)=8.85; mean(low)=8.68",
+      "n": 99181,
+      "leakage": false,
+      "replicated": false,
+      "half_0": 0.01507586992351702,
+      "half_1": 0.01866152314079047,
+      "q_value": 0.00326619488296135,
+      "base_validated": true,
+      "validated": false,
+      "reason": "split-half replication failed",
+      "rank": 21
+    },
+    {
+      "column": "tuition_up_to_date",
+      "domain": "socioeconomic",
+      "measure": "point-biserial r",
+      "effect": -0.01616045561273992,
+      "ci_low": -0.022581274685286534,
+      "ci_high": -0.00982154447372724,
+      "p_value": 0.001996007984031936,
+      "direction": "mean(high)=0.78; mean(low)=0.79",
+      "n": 99181,
+      "leakage": false,
+      "replicated": false,
+      "half_0": -0.023994795327883248,
+      "half_1": -0.008206211936694805,
+      "q_value": 0.00326619488296135,
+      "base_validated": true,
+      "validated": false,
+      "reason": "split-half replication failed",
+      "rank": 22
+    },
+    {
+      "column": "lms_active_days_ratio",
+      "domain": "unclassified",
+      "measure": "point-biserial r",
+      "effect": -0.008105189245166325,
+      "ci_low": -0.014270905006077557,
+      "ci_high": -0.0016884620671092896,
+      "p_value": 0.011976047904191617,
+      "direction": "mean(high)=0.29; mean(low)=0.29",
+      "n": 99181,
+      "leakage": false,
+      "replicated": false,
+      "half_0": -0.0076203014536117015,
+      "half_1": -0.008611297733506574,
+      "q_value": 0.018745118458734705,
+      "base_validated": true,
+      "validated": false,
+      "reason": "split-half replication failed",
+      "rank": 23
+    },
+    {
+      "column": "lms_engagement_score",
+      "domain": "demographic",
+      "measure": "point-biserial r",
+      "effect": -0.008102968273993667,
+      "ci_low": -0.014049376848698284,
+      "ci_high": -0.001626082733397823,
+      "p_value": 0.017964071856287425,
+      "direction": "mean(high)=25.35; mean(low)=25.57",
+      "n": 99181,
+      "leakage": false,
+      "replicated": false,
+      "half_0": -0.007602991671725777,
+      "half_1": -0.008624414765121026,
+      "q_value": 0.02694610778443114,
+      "base_validated": true,
+      "validated": false,
+      "reason": "split-half replication failed",
+      "rank": 24
+    },
+    {
+      "column": "gpa_score_trend",
+      "domain": "academic",
+      "measure": "point-biserial r",
+      "effect": 0.006558158980326415,
+      "ci_low": 0.00018032749109956914,
+      "ci_high": 0.01255838859987477,
+      "p_value": 0.041916167664670656,
+      "direction": "mean(high)=-14.61; mean(low)=-14.76",
+      "n": 99181,
+      "leakage": false,
+      "replicated": false,
+      "half_0": 0.003399165018290333,
+      "half_1": 0.00975487462945573,
+      "q_value": 0.060359281437125746,
+      "base_validated": false,
+      "validated": false,
+      "reason": "split-half replication failed",
+      "rank": 25
+    },
+    {
+      "column": "age",
+      "domain": "demographic",
+      "measure": "point-biserial r",
+      "effect": 0.0040242627153120845,
+      "ci_low": -0.0023869732178010226,
+      "ci_high": 0.010652090867274892,
+      "p_value": 0.2055888223552894,
+      "direction": "mean(high)=21.53; mean(low)=21.51",
+      "n": 99181,
+      "leakage": false,
+      "replicated": false,
+      "half_0": -0.0019862119279029904,
+      "half_1": 0.010038819717459185,
+      "q_value": 0.28466144633809304,
+      "base_validated": false,
+      "validated": false,
+      "reason": "split-half replication failed",
+      "rank": 26
+    },
+    {
+      "column": "international_student",
+      "domain": "demographic",
+      "measure": "point-biserial r",
+      "effect": 0.0034873484573252874,
+      "ci_low": -0.002782959004576145,
+      "ci_high": 0.00941061269492826,
+      "p_value": 0.29141716566866266,
+      "direction": "mean(high)=0.18; mean(low)=0.18",
+      "n": 99181,
+      "leakage": false,
+      "replicated": false,
+      "half_0": 0.0041237210221646845,
+      "half_1": 0.002858817152375827,
+      "q_value": 0.38855622089155023,
+      "base_validated": false,
+      "validated": false,
+      "reason": "split-half replication failed",
+      "rank": 27
+    },
+    {
+      "column": "gender_encoded",
+      "domain": "demographic",
+      "measure": "point-biserial r",
+      "effect": 0.002172533758260713,
+      "ci_low": -0.004030583775459437,
+      "ci_high": 0.008132479112159217,
+      "p_value": 0.47704590818363274,
+      "direction": "mean(high)=0.51; mean(low)=0.51",
+      "n": 99181,
+      "leakage": false,
+      "replicated": false,
+      "half_0": -0.00224195857067893,
+      "half_1": 0.006647564621939769,
+      "q_value": 0.6133447390932422,
+      "base_validated": false,
+      "validated": false,
+      "reason": "split-half replication failed",
+      "rank": 28
+    },
+    {
+      "column": "study_load",
+      "domain": "behavioural",
+      "measure": "point-biserial r",
+      "effect": 0.001623435020975287,
+      "ci_low": -0.005071267714627015,
+      "ci_high": 0.008139960547810887,
+      "p_value": 0.6467065868263473,
+      "direction": "mean(high)=13.05; mean(low)=13.04",
+      "n": 99181,
+      "leakage": false,
+      "replicated": false,
+      "half_0": 0.00339502045651525,
+      "half_1": -0.0001592997347588129,
+      "q_value": 0.8028081767499484,
+      "base_validated": false,
+      "validated": false,
+      "reason": "split-half replication failed",
+      "rank": 29
+    },
+    {
+      "column": "disability_flag",
+      "domain": "demographic",
+      "measure": "point-biserial r",
+      "effect": 0.0,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 1.0,
+      "direction": "mean(high)=0.00; mean(low)=0.00",
+      "n": 99181,
+      "leakage": false,
+      "replicated": false,
+      "half_0": 0.0,
+      "half_1": 0.0,
+      "q_value": 1.0,
+      "base_validated": false,
+      "validated": false,
+      "reason": "split-half replication failed",
+      "rank": 30
+    },
+    {
+      "column": "prior_attempts",
+      "domain": "unclassified",
+      "measure": "point-biserial r",
+      "effect": 0.0,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 1.0,
+      "direction": "mean(high)=0.00; mean(low)=0.00",
+      "n": 99181,
+      "leakage": false,
+      "replicated": false,
+      "half_0": 0.0,
+      "half_1": 0.0,
+      "q_value": 1.0,
+      "base_validated": false,
+      "validated": false,
+      "reason": "split-half replication failed",
+      "rank": 31
+    },
+    {
+      "column": "engagement_trend",
+      "domain": "demographic",
+      "measure": "point-biserial r",
+      "effect": 0.0,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 1.0,
+      "direction": "mean(high)=0.00; mean(low)=0.00",
+      "n": 99181,
+      "leakage": false,
+      "replicated": false,
+      "half_0": 0.0,
+      "half_1": 0.0,
+      "q_value": 1.0,
+      "base_validated": false,
+      "validated": false,
+      "reason": "split-half replication failed",
+      "rank": 32
+    },
+    {
+      "column": "submission_lateness_days",
+      "domain": "behavioural",
+      "measure": "point-biserial r",
+      "effect": 0.0,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 1.0,
+      "direction": "mean(high)=0.00; mean(low)=0.00",
+      "n": 99181,
+      "leakage": false,
+      "replicated": false,
+      "half_0": 0.0,
+      "half_1": 0.0,
+      "q_value": 1.0,
+      "base_validated": false,
+      "validated": false,
+      "reason": "split-half replication failed",
+      "rank": 33
+    },
+    {
+      "column": "social_support_score",
+      "domain": "social",
+      "measure": "point-biserial r",
+      "effect": 0.0,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 1.0,
+      "direction": "mean(high)=6.00; mean(low)=6.00",
+      "n": 99181,
+      "leakage": false,
+      "replicated": false,
+      "half_0": 0.0,
+      "half_1": 0.0,
+      "q_value": 1.0,
+      "base_validated": false,
+      "validated": false,
+      "reason": "split-half replication failed",
+      "rank": 34
+    },
+    {
+      "column": "academic_pressure_score",
+      "domain": "unclassified",
+      "measure": "point-biserial r",
+      "effect": 0.0,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 1.0,
+      "direction": "mean(high)=6.00; mean(low)=6.00",
+      "n": 99181,
+      "leakage": false,
+      "replicated": false,
+      "half_0": 0.0,
+      "half_1": 0.0,
+      "q_value": 1.0,
+      "base_validated": false,
+      "validated": false,
+      "reason": "split-half replication failed",
+      "rank": 35
+    },
+    {
+      "column": "extracurricular_participation",
+      "domain": "social",
+      "measure": "point-biserial r",
+      "effect": 0.0,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 1.0,
+      "direction": "mean(high)=0.00; mean(low)=0.00",
+      "n": 99181,
+      "leakage": false,
+      "replicated": false,
+      "half_0": 0.0,
+      "half_1": 0.0,
+      "q_value": 1.0,
+      "base_validated": false,
+      "validated": false,
+      "reason": "split-half replication failed",
+      "rank": 36
+    }
+  ],
+  "validated_predictors": [
+    "sleep_hours_per_day",
+    "socioeconomic_deprivation_index",
+    "study_hours_per_week",
+    "first_generation",
+    "final_score_pct",
+    "gpa_score_avg",
+    "first_assessment_score",
+    "scholarship_holder",
+    "pass_rate",
+    "missed_submissions_count",
+    "admission_grade",
+    "attendance_rate"
+  ],
+  "verification": {
+    "checks": {
+      "row_count": true,
+      "column_count": true,
+      "header": true,
+      "missing": true,
+      "target_counts": true
+    },
+    "csv_rows": 99181,
+    "csv_columns": 39,
+    "target_counts": {
+      "2": 49640,
+      "0": 9251,
+      "1": 40290
+    }
+  },
+  "figures": [
+    "blind_target_by_scale.png",
+    "blind_effect_ranking.png",
+    "blind_top_predictor_bands.png",
+    "blind_duplicate_concepts.png",
+    "blind_leakage_evidence.png"
+  ],
+  "band_tables": {
+    "sleep_hours_per_day": [
+      {
+        "band": "(3.999, 5.7]",
+        "n": 25570,
+        "positive": 15287,
+        "rate": 59.78490418459131,
+        "low": 59.18247970020476,
+        "high": 60.38438907880719
+      },
+      {
+        "band": "(5.7, 6.5]",
+        "n": 24100,
+        "positive": 12624,
+        "rate": 52.38174273858921,
+        "low": 51.75086799479147,
+        "high": 53.011858319855335
+      },
+      {
+        "band": "(6.5, 7.4]",
+        "n": 26596,
+        "positive": 12639,
+        "rate": 47.522183787035644,
+        "low": 46.92241248336458,
+        "high": 48.12267076632169
+      },
+      {
+        "band": "(7.4, 10.0]",
+        "n": 22915,
+        "positive": 9090,
+        "rate": 39.66833951560113,
+        "low": 39.03671500801336,
+        "high": 40.30342743109036
+      }
+    ],
+    "socioeconomic_deprivation_index": [
+      {
+        "band": "2",
+        "n": 24774,
+        "positive": 10312,
+        "rate": 41.624283523048355,
+        "low": 41.011810409640695,
+        "high": 42.239353712556735
+      },
+      {
+        "band": "5",
+        "n": 39866,
+        "positive": 19538,
+        "rate": 49.00918075553103,
+        "low": 48.518582431703344,
+        "high": 49.49997001020706
+      },
+      {
+        "band": "8.5",
+        "n": 34541,
+        "positive": 19790,
+        "rate": 57.29423004545323,
+        "low": 56.77179710864091,
+        "high": 57.81504071490724
+      }
+    ],
+    "study_hours_per_week": [
+      {
+        "band": "(14.999, 24.0]",
+        "n": 76534,
+        "positive": 36640,
+        "rate": 47.87414743774009,
+        "low": 47.52034879314152,
+        "high": 48.228159476783055
+      },
+      {
+        "band": "(24.0, 35.0]",
+        "n": 22647,
+        "positive": 13000,
+        "rate": 57.402746500640255,
+        "low": 56.75752363649844,
+        "high": 58.04545843414897
+      }
+    ],
+    "first_generation": [
+      {
+        "band": "0",
+        "n": 57502,
+        "positive": 26741,
+        "rate": 46.50446940975966,
+        "low": 46.09704274893268,
+        "high": 46.912363081814654
+      },
+      {
+        "band": "1",
+        "n": 41679,
+        "positive": 22899,
+        "rate": 54.94133736414022,
+        "low": 54.4632335028725,
+        "high": 55.418530445655925
+      }
+    ],
+    "final_score_pct": [
+      {
+        "band": "(-0.001, 37.19]",
+        "n": 24864,
+        "positive": 14113,
+        "rate": 56.76077863577863,
+        "low": 56.14400077526035,
+        "high": 57.37546775427494
+      },
+      {
+        "band": "(37.19, 67.89]",
+        "n": 24751,
+        "positive": 12179,
+        "rate": 49.20609268312391,
+        "low": 48.583437862136925,
+        "high": 49.82899390134761
+      },
+      {
+        "band": "(67.89, 78.47]",
+        "n": 24951,
+        "positive": 11629,
+        "rate": 46.60735040679732,
+        "low": 45.988946581048296,
+        "high": 47.22679873717498
+      },
+      {
+        "band": "(78.47, 100.0]",
+        "n": 24615,
+        "positive": 11719,
+        "rate": 47.609181393459274,
+        "low": 46.985694204457204,
+        "high": 48.233414696468394
+      }
+    ],
+    "gpa_score_avg": [
+      {
+        "band": "(-0.001, 44.625]",
+        "n": 24940,
+        "positive": 13061,
+        "rate": 52.36968724939855,
+        "low": 51.74952711340448,
+        "high": 52.989117501344786
+      },
+      {
+        "band": "(44.625, 57.125]",
+        "n": 24718,
+        "positive": 12524,
+        "rate": 50.667529735415485,
+        "low": 50.044209448874135,
+        "high": 51.29064257074456
+      },
+      {
+        "band": "(57.125, 69.75]",
+        "n": 24823,
+        "positive": 12151,
+        "rate": 48.95057003585384,
+        "low": 48.32891669637245,
+        "high": 49.57254813207074
+      },
+      {
+        "band": "(69.75, 100.0]",
+        "n": 24700,
+        "positive": 11904,
+        "rate": 48.19433198380567,
+        "low": 47.571520284511706,
+        "high": 48.81770524752997
+      }
+    ],
+    "first_assessment_score": [
+      {
+        "band": "(-0.001, 43.84]",
+        "n": 24796,
+        "positive": 13044,
+        "rate": 52.60525891272786,
+        "low": 51.98340937319935,
+        "high": 53.22630135073943
+      },
+      {
+        "band": "(43.84, 57.16]",
+        "n": 24813,
+        "positive": 12462,
+        "rate": 50.223673074598,
+        "low": 49.601566675820315,
+        "high": 50.84571022758494
+      },
+      {
+        "band": "(57.16, 70.46]",
+        "n": 24785,
+        "positive": 12171,
+        "rate": 49.106314303005846,
+        "low": 48.484122979779414,
+        "high": 49.72878261027847
+      },
+      {
+        "band": "(70.46, 100.0]",
+        "n": 24787,
+        "positive": 11963,
+        "rate": 48.26320248517368,
+        "low": 47.64144303377778,
+        "high": 48.88550018664425
+      }
+    ],
+    "scholarship_holder": [
+      {
+        "band": "0",
+        "n": 40685,
+        "positive": 19593,
+        "rate": 48.15779771414526,
+        "low": 47.672475826668695,
+        "high": 48.64346744854824
+      },
+      {
+        "band": "1",
+        "n": 58496,
+        "positive": 30047,
+        "rate": 51.365905361050324,
+        "low": 50.96079363499493,
+        "high": 51.77083769963846
+      }
+    ]
+  }
+}

@@ -1,0 +1,290 @@
+{
+  "source_file": "data/raw/student_depression_dataset.csv",
+  "sha256": "563cf3a1890312822244bd4a6f12c2d78318cb7036e063b3d0c97a358c690556",
+  "rows_before_cleaning": 4464,
+  "rows_after_cleaning": 4464,
+  "columns": 13,
+  "numeric_columns": [
+    "Age",
+    "Current_semester",
+    "CGPA",
+    "Cost_without_study"
+  ],
+  "missing_by_column": {
+    "Gender": 0,
+    "Age": 0,
+    "Family_background": 0,
+    "Relationship_status": 0,
+    "Marital_status": 0,
+    "Living_style": 0,
+    "Current_semester": 0,
+    "CGPA": 0,
+    "friend_circle": 0,
+    "Health_condition": 0,
+    "Cost_without_study": 0,
+    "Home_division": 0,
+    "Depression": 0
+  },
+  "duplicate_rows": 0,
+  "classifications": {
+    "Gender": "demographic",
+    "Age": "demographic",
+    "Family_background": "socioeconomic",
+    "Relationship_status": "social",
+    "Marital_status": "demographic",
+    "Living_style": "social",
+    "Current_semester": "academic",
+    "CGPA": "academic",
+    "friend_circle": "social",
+    "Health_condition": "mental health",
+    "Cost_without_study": "socioeconomic",
+    "Home_division": "demographic",
+    "Depression": "mental health"
+  },
+  "target_candidates": [
+    {
+      "column": "Depression",
+      "match": "depress",
+      "detail": "2 observed value(s)",
+      "status": "strong candidate"
+    }
+  ],
+  "selected_target": "Depression",
+  "positive_label": "Yes",
+  "target_counts": {
+    "No": 3263,
+    "Yes": 1201
+  },
+  "associations": [
+    {
+      "column": "Health_condition",
+      "domain": "mental health",
+      "measure": "Cramer's V",
+      "effect": 0.8132675333079842,
+      "ci_low": 0.8003220911887636,
+      "ci_high": 0.8259820286863744,
+      "p_value": 0.000999000999000999,
+      "direction": "positive prevalence 0.0% (Good) to 100.0% (Critical)",
+      "n": 4464,
+      "q_value": 0.0017125731411445698,
+      "rank": 1
+    },
+    {
+      "column": "Relationship_status",
+      "domain": "social",
+      "measure": "Cramer's V",
+      "effect": 0.26439736746275455,
+      "ci_low": 0.23945385225337407,
+      "ci_high": 0.28779177260731625,
+      "p_value": 0.000999000999000999,
+      "direction": "positive prevalence 11.5% (In a Relationship) to 35.9% (Single)",
+      "n": 4464,
+      "q_value": 0.0017125731411445698,
+      "rank": 2
+    },
+    {
+      "column": "Marital_status",
+      "domain": "demographic",
+      "measure": "Cramer's V",
+      "effect": 0.15250139683968125,
+      "ci_low": 0.13035681982317116,
+      "ci_high": 0.1763966944288092,
+      "p_value": 0.000999000999000999,
+      "direction": "positive prevalence 12.0% (Married) to 30.1% (Unmarried)",
+      "n": 4464,
+      "q_value": 0.0017125731411445698,
+      "rank": 3
+    },
+    {
+      "column": "friend_circle",
+      "domain": "social",
+      "measure": "Cramer's V",
+      "effect": 0.10349202938220961,
+      "ci_low": 0.07306749889856252,
+      "ci_high": 0.13443558859912738,
+      "p_value": 0.000999000999000999,
+      "direction": "positive prevalence 24.0% (Yes) to 34.3% (No)",
+      "n": 4464,
+      "q_value": 0.0017125731411445698,
+      "rank": 4
+    },
+    {
+      "column": "CGPA",
+      "domain": "academic",
+      "measure": "point-biserial r",
+      "effect": -0.09626644067947993,
+      "ci_low": -0.12431747488434343,
+      "ci_high": -0.06314397227688759,
+      "p_value": 0.000999000999000999,
+      "direction": "mean(positive)=3.35; mean(negative)=3.44",
+      "n": 4464,
+      "q_value": 0.0017125731411445698,
+      "rank": 5
+    },
+    {
+      "column": "Family_background",
+      "domain": "socioeconomic",
+      "measure": "Cramer's V",
+      "effect": 0.09266294402613039,
+      "ci_low": 0.06867060221279207,
+      "ci_high": 0.11970104246717522,
+      "p_value": 0.000999000999000999,
+      "direction": "positive prevalence 17.6% (Rich class) to 30.6% (Lower Middle class)",
+      "n": 4464,
+      "q_value": 0.0017125731411445698,
+      "rank": 6
+    },
+    {
+      "column": "Home_division",
+      "domain": "demographic",
+      "measure": "Cramer's V",
+      "effect": 0.0897031982755223,
+      "ci_low": 0.06984491188285584,
+      "ci_high": 0.12444015223825958,
+      "p_value": 0.000999000999000999,
+      "direction": "positive prevalence 22.4% (Dhaka) to 32.0% (Rangpur)",
+      "n": 4464,
+      "q_value": 0.0017125731411445698,
+      "rank": 7
+    },
+    {
+      "column": "Living_style",
+      "domain": "social",
+      "measure": "Cramer's V",
+      "effect": 0.03564861725899527,
+      "ci_low": 0.008084231783985638,
+      "ci_high": 0.06659763181957311,
+      "p_value": 0.01898101898101898,
+      "direction": "positive prevalence 25.2% (Family) to 28.3% (Bachelor)",
+      "n": 4464,
+      "q_value": 0.028471528471528472,
+      "rank": 8
+    },
+    {
+      "column": "Age",
+      "domain": "demographic",
+      "measure": "point-biserial r",
+      "effect": -0.033871350963987946,
+      "ci_low": -0.06442143736752055,
+      "ci_high": -0.0039978791509611,
+      "p_value": 0.022977022977022976,
+      "direction": "mean(positive)=22.51; mean(negative)=22.66",
+      "n": 4464,
+      "q_value": 0.030636030636030636,
+      "rank": 9
+    },
+    {
+      "column": "Cost_without_study",
+      "domain": "socioeconomic",
+      "measure": "point-biserial r",
+      "effect": 0.018222336277464838,
+      "ci_low": -0.011829630285150338,
+      "ci_high": 0.04660089563741336,
+      "p_value": 0.21478521478521478,
+      "direction": "mean(positive)=11442.40; mean(negative)=11169.58",
+      "n": 4464,
+      "q_value": 0.2343111434020525,
+      "rank": 10
+    },
+    {
+      "column": "Current_semester",
+      "domain": "academic",
+      "measure": "point-biserial r",
+      "effect": -0.01780097926661193,
+      "ci_low": -0.04627429841795657,
+      "ci_high": 0.010556193283443224,
+      "p_value": 0.2087912087912088,
+      "direction": "mean(positive)=5.33; mean(negative)=5.43",
+      "n": 4464,
+      "q_value": 0.2343111434020525,
+      "rank": 11
+    },
+    {
+      "column": "Gender",
+      "domain": "demographic",
+      "measure": "Cramer's V",
+      "effect": 0.0074953835523763074,
+      "ci_low": 0.0004757390667519545,
+      "ci_high": 0.03794522768786767,
+      "p_value": 0.6373626373626373,
+      "direction": "positive prevalence 26.6% (Female) to 27.3% (Male)",
+      "n": 4464,
+      "q_value": 0.6373626373626373,
+      "rank": 12
+    }
+  ],
+  "range_checks": [
+    {
+      "column": "Age",
+      "min": 17.0,
+      "median": 23.0,
+      "max": 28.0,
+      "iqr_outliers": 0,
+      "assumption": "plausible student age range",
+      "verdict": "0 value(s) outside assumption"
+    },
+    {
+      "column": "Current_semester",
+      "min": 0.0,
+      "median": 5.0,
+      "max": 13.0,
+      "iqr_outliers": 0,
+      "assumption": "semester/course sequence range",
+      "verdict": "42 value(s) outside assumption"
+    },
+    {
+      "column": "CGPA",
+      "min": 2.25,
+      "median": 3.49,
+      "max": 4.0,
+      "iqr_outliers": 12,
+      "assumption": "CGPA on a 0-4 scale",
+      "verdict": "0 value(s) outside assumption"
+    },
+    {
+      "column": "Cost_without_study",
+      "min": 0.0,
+      "median": 9500.0,
+      "max": 32000.0,
+      "iqr_outliers": 36,
+      "assumption": "non-negative cost",
+      "verdict": "0 value(s) outside assumption"
+    }
+  ],
+  "separation_flags": [
+    {
+      "column": "Health_condition",
+      "detail": "Critical: 634 rows, 100.0% positive; Good: 1162 rows, 0.0% positive"
+    }
+  ],
+  "verification": {
+    "checks": {
+      "row_count_match": true,
+      "column_count_match": true,
+      "header_match": true,
+      "missing_counts_match": true,
+      "target_counts_match": true
+    },
+    "csv_rows": 4464,
+    "csv_columns": 13,
+    "csv_missing": {
+      "Gender": 0,
+      "Age": 0,
+      "Family_background": 0,
+      "Relationship_status": 0,
+      "Marital_status": 0,
+      "Living_style": 0,
+      "Current_semester": 0,
+      "CGPA": 0,
+      "friend_circle": 0,
+      "Health_condition": 0,
+      "Cost_without_study": 0,
+      "Home_division": 0,
+      "Depression": 0
+    },
+    "csv_target": {
+      "Yes": 1201,
+      "No": 3263
+    }
+  }
+}

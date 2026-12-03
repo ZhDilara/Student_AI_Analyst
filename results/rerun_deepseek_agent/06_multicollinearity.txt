@@ -1,0 +1,154 @@
+
+==============================================================================
+A. DEPRESSION: NUMERIC CORRELATIONS (pearson)
+==============================================================================
+                      Age  Current_semester   CGPA  Cost_without_study
+Age                 1.000             0.325 -0.065              -0.063
+Current_semester    0.325             1.000 -0.008               0.014
+CGPA               -0.065            -0.008  1.000               0.082
+Cost_without_study -0.063             0.014  0.082               1.000
+
+==============================================================================
+B. DEPRESSION: VIF, FULL SET
+==============================================================================
+                             variable      VIF
+                   Cost_without_study 1.848499
+ Family_background_Lower Middle class 1.528611
+         Family_background_Rich class 1.457113
+                          Gender_Male 1.414784
+                Living_style_Bachelor 1.385783
+Relationship_status_In a Relationship 1.356350
+               Marital_status_Married 1.280412
+                                  Age 1.273192
+                 Home_division_Khulna 1.248314
+               Home_division_Rajshahi 1.246369
+                 Home_division_Sylhet 1.229410
+             Home_division_Chittagong 1.200715
+                Home_division_Rangpur 1.184954
+             Home_division_Mymensingh 1.168780
+                Home_division_Barisal 1.166060
+                     Current_semester 1.137497
+      Relationship_status_Complicated 1.076753
+                    friend_circle_Yes 1.071088
+             Marital_status_Separated 1.061658
+                                 CGPA 1.030354
+
+==============================================================================
+C. DEPRESSION: PAIRS WITH |r| > 0.7 (numeric only)
+==============================================================================
+
+==============================================================================
+D. DEPRESSION: CATEGORICAL ASSOCIATION (Cramer's V)
+==============================================================================
+  Relationship_status ~ Marital_status: Cramer's V=0.274
+  Relationship_status ~ Living_style: Cramer's V=0.188
+  Marital_status ~ Living_style: Cramer's V=0.185
+  Gender ~ Living_style: Cramer's V=0.400
+  Family_background ~ Home_division: Cramer's V=0.158
+
+==============================================================================
+E. DEPRESSION: ITERATIVE VIF DROP
+==============================================================================
+
+final VIF:
+                             variable      VIF
+                   Cost_without_study 1.848499
+ Family_background_Lower Middle class 1.528611
+         Family_background_Rich class 1.457113
+                          Gender_Male 1.414784
+                Living_style_Bachelor 1.385783
+Relationship_status_In a Relationship 1.356350
+               Marital_status_Married 1.280412
+                                  Age 1.273192
+                 Home_division_Khulna 1.248314
+               Home_division_Rajshahi 1.246369
+                 Home_division_Sylhet 1.229410
+             Home_division_Chittagong 1.200715
+                Home_division_Rangpur 1.184954
+             Home_division_Mymensingh 1.168780
+                Home_division_Barisal 1.166060
+                     Current_semester 1.137497
+      Relationship_status_Complicated 1.076753
+                    friend_circle_Yes 1.071088
+             Marital_status_Separated 1.061658
+                                 CGPA 1.030354
+
+dropped: none
+
+==============================================================================
+F. STRESS: NUMERIC CORRELATIONS, PAIRS |r| > 0.7
+==============================================================================
+  gpa_score_avg ~ pass_rate: r=+0.796
+  gpa_score_avg ~ first_assessment_score: r=+0.949
+  gpa_score_avg ~ final_score_pct: r=+0.873
+  pass_rate ~ first_assessment_score: r=+0.755
+  pass_rate ~ final_score_pct: r=+0.726
+  first_assessment_score ~ final_score_pct: r=+0.830
+  lms_engagement_score ~ lms_active_days_ratio: r=+1.000
+
+==============================================================================
+G. STRESS: VIF, FULL SET
+==============================================================================
+                           variable          VIF
+              lms_active_days_ratio 79892.718241
+               lms_engagement_score 79892.419207
+                      gpa_score_avg    14.886785
+             first_assessment_score    10.084019
+                    final_score_pct     4.774021
+                    attendance_rate     3.248547
+                          pass_rate     3.224068
+     longest_inactivity_gap_days_14     3.099376
+socioeconomic_deprivation_index_8.5     1.870674
+socioeconomic_deprivation_index_5.0     1.655389
+                    gpa_score_trend     1.232813
+           missed_submissions_count     1.166827
+               study_hours_per_week     1.126268
+               scholarship_holder_1     1.086968
+               tuition_up_to_date_1     1.065228
+                    admission_grade     1.053592
+                         study_load     1.026491
+          prior_qualification_grade     1.023854
+                 first_generation_1     1.023021
+                   gender_encoded_2     1.019325
+                   gender_encoded_1     1.019267
+                sleep_hours_per_day     1.018567
+                                age     1.005787
+            international_student_1     1.000257
+
+==============================================================================
+H. STRESS: ITERATIVE VIF DROP (gpa_score_avg protected)
+==============================================================================
+  drop lms_active_days_ratio (VIF=79892.72); protected=['gpa_score_avg']
+  drop first_assessment_score (VIF=10.08); protected=['gpa_score_avg']
+
+final VIF:
+                           variable      VIF
+                      gpa_score_avg 5.832476
+                    final_score_pct 4.773887
+                    attendance_rate 3.248523
+                          pass_rate 3.223953
+     longest_inactivity_gap_days_14 3.099375
+socioeconomic_deprivation_index_8.5 1.870661
+socioeconomic_deprivation_index_5.0 1.655358
+                    gpa_score_trend 1.232803
+           missed_submissions_count 1.166732
+               study_hours_per_week 1.126231
+               scholarship_holder_1 1.086934
+               lms_engagement_score 1.086800
+               tuition_up_to_date_1 1.065226
+                    admission_grade 1.053547
+                         study_load 1.026437
+          prior_qualification_grade 1.023849
+                 first_generation_1 1.022990
+                   gender_encoded_2 1.019322
+                   gender_encoded_1 1.019262
+                sleep_hours_per_day 1.018556
+                                age 1.005727
+            international_student_1 1.000238
+
+dropped: [('lms_active_days_ratio', 79892.71824051185), ('first_assessment_score', 10.083994500571277)]
+
+==============================================================================
+I. SAVE
+==============================================================================
+wrote 06_corr_*.csv and 06_vif_*.csv

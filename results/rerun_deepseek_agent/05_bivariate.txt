@@ -1,0 +1,114 @@
+
+==============================================================================
+A. DEPRESSION: BIVARIATE ASSOCIATIONS
+==============================================================================
+--- Gender (ref=Female) ---
+ level    n  rate_pct       OR    OR_lo    OR_hi        p
+Female 2462     26.60 1.000000      NaN      NaN      NaN
+  Male 2002     27.27 1.034542 0.905788 1.181598 0.616526
+
+--- Family_background (ref=Middle class) ---
+             level    n  rate_pct       OR    OR_lo    OR_hi            p
+Lower Middle class 1151     30.58 1.151700 0.989680 1.340243 6.787160e-02
+      Middle class 2642     27.67 1.000000      NaN      NaN          NaN
+        Rich class  671     17.59 0.557828 0.449347 0.692499 1.221699e-07
+
+--- Relationship_status (ref=Single) ---
+            level    n  rate_pct       OR    OR_lo    OR_hi            p
+      Complicated  204     13.24 0.272062 0.180152 0.410862 6.050104e-10
+In a Relationship 1457     11.46 0.230889 0.193105 0.276066 3.711005e-58
+           Single 2803     35.93 1.000000      NaN      NaN          NaN
+
+--- Marital_status (ref=Unmarried) ---
+    level    n  rate_pct       OR    OR_lo    OR_hi            p
+  Married  725     12.00 0.316389 0.250131 0.400198 8.121892e-22
+Separated  120     20.00 0.580046 0.368782 0.912336 1.842289e-02
+Unmarried 3619     30.12 1.000000      NaN      NaN          NaN
+
+--- Living_style (ref=Family) ---
+   level    n  rate_pct       OR    OR_lo    OR_hi       p
+Bachelor 2449     28.34 1.176185 1.029094 1.344301 0.01728
+  Family 2015     25.16 1.000000      NaN      NaN     NaN
+
+--- friend_circle (ref=No) ---
+level    n  rate_pct       OR   OR_lo    OR_hi            p
+   No 1249     34.27 1.000000     NaN      NaN          NaN
+  Yes 3215     24.04 0.607202 0.52676 0.699928 5.969116e-12
+
+--- Home_division (ref=Dhaka) ---
+     level    n  rate_pct       OR    OR_lo    OR_hi        p
+   Barisal  355     27.61 1.321251 1.016764 1.716921 0.037128
+Chittagong  400     30.50 1.520573 1.190756 1.941743 0.000781
+     Dhaka 1527     22.40 1.000000      NaN      NaN      NaN
+    Khulna  548     31.02 1.558294 1.253900 1.936581 0.000063
+Mymensingh  338     27.81 1.334843 1.022446 1.742691 0.033742
+  Rajshahi  488     31.56 1.597594 1.274870 2.002014 0.000047
+   Rangpur  363     31.96 1.627246 1.265677 2.092106 0.000146
+    Sylhet  445     23.60 1.070046 0.833590 1.373576 0.595156
+
+--- Age: rho=-0.039  OR/SD=0.926 [0.867,0.990]  p=0.0237 ---
+--- Current_semester: rho=-0.017  OR/SD=0.961 [0.899,1.026]  p=0.234 ---
+--- CGPA: rho=-0.093  OR/SD=0.808 [0.757,0.863]  p=1.55e-10 ---
+--- Cost_without_study: rho=+0.035  OR/SD=1.042 [0.975,1.112]  p=0.224 ---
+
+==============================================================================
+B. STRESS (main): BIVARIATE ASSOCIATIONS
+==============================================================================
+--- gender_encoded (ref=0) ---
+level     n  rate_pct       OR    OR_lo    OR_hi        p
+    0 50301     49.97 1.000000      NaN      NaN      NaN
+    1 46851     50.09 1.004965 0.979987 1.030579 0.699750
+    2  2029     50.96 1.040395 0.952013 1.136982 0.381971
+
+--- socioeconomic_deprivation_index (ref=2.0) ---
+level     n  rate_pct       OR    OR_lo    OR_hi             p
+  2.0 24774     41.62 1.000000      NaN      NaN           NaN
+  5.0 39866     49.01 1.347941 1.305495 1.391767  9.951999e-75
+  8.5 34541     57.29 1.881524 1.820346 1.944759 2.109720e-307
+
+--- longest_inactivity_gap_days (ref=4) ---
+level     n  rate_pct       OR    OR_lo    OR_hi            p
+    4 51955     49.25 1.000000      NaN      NaN          NaN
+   14 47226     50.93 1.069831 1.043494 1.096832 1.110408e-07
+
+--- international_student (ref=0) ---
+level     n  rate_pct      OR   OR_lo    OR_hi       p
+    0 81252     49.97 1.00000     NaN      NaN     NaN
+    1 17929     50.42 1.01829 0.98588 1.051765 0.27209
+
+--- first_generation (ref=0) ---
+level     n  rate_pct       OR   OR_lo    OR_hi             p
+    0 57502     46.50 1.000000     NaN      NaN           NaN
+    1 41679     54.94 1.402632 1.36757 1.438593 2.931368e-151
+
+--- scholarship_holder (ref=0) ---
+level     n  rate_pct       OR    OR_lo   OR_hi            p
+    0 40685     48.16 1.000000      NaN     NaN          NaN
+    1 58496     51.37 1.136975 1.108549 1.16613 2.868177e-23
+
+--- tuition_up_to_date (ref=0) ---
+level     n  rate_pct       OR    OR_lo    OR_hi            p
+    0 21344     51.59 1.000000      NaN      NaN          NaN
+    1 77837     49.63 0.924346 0.896759 0.952782 3.603989e-07
+
+--- age: rho=+0.004  OR/SD=1.008 [0.996,1.021]  p=0.205 ---
+--- admission_grade: rho=-0.024  OR/SD=0.953 [0.942,0.965]  p=5.72e-14 ---
+--- prior_qualification_grade: rho=-0.021  OR/SD=0.958 [0.946,0.970]  p=1.24e-11 ---
+--- gpa_score_avg: rho=-0.035  OR/SD=0.932 [0.920,0.944]  p=1.55e-28 ---
+--- pass_rate: rho=-0.026  OR/SD=0.948 [0.936,0.960]  p=3.97e-17 ---
+--- first_assessment_score: rho=-0.033  OR/SD=0.935 [0.923,0.946]  p=2.79e-26 ---
+--- study_hours_per_week: rho=+0.107  OR/SD=1.239 [1.223,1.254]  p=4.87e-243 ---
+--- study_load: rho=+0.002  OR/SD=1.003 [0.991,1.016]  p=0.609 ---
+--- attendance_rate: rho=-0.021  OR/SD=0.956 [0.944,0.968]  p=1.04e-12 ---
+--- missed_submissions_count: rho=+0.035  OR/SD=1.053 [1.040,1.066]  p=7.89e-16 ---
+--- sleep_hours_per_day: rho=-0.152  OR/SD=0.729 [0.719,0.738]  p=0 ---
+--- final_score_pct: rho=-0.069  OR/SD=0.849 [0.838,0.859]  p=3.73e-145 ---
+--- gpa_score_trend: rho=+0.006  OR/SD=1.013 [1.001,1.026]  p=0.0389 ---
+--- lms_engagement_score: rho=-0.010  OR/SD=0.984 [0.972,0.996]  p=0.0107 ---
+--- lms_active_days_ratio: rho=-0.010  OR/SD=0.984 [0.972,0.996]  p=0.0107 ---
+
+==============================================================================
+C. SIGNIFICANCE COUNTS (raw p < 0.05 / BH < 0.05)
+==============================================================================
+depression: 15/27 tests raw-significant; 15/27 BH-significant
+stress    : 19/31 tests raw-significant; 19/31 BH-significant

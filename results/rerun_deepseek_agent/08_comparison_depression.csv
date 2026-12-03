@@ -1,0 +1,21 @@
+model,term,OR_bivariate_SD,p_bivariate,OR_adjusted_SD,p_adjusted,sign_change,significance_change,direction_bivariate,direction_adjusted
+depression,Gender[T.Male],1.034541984732825,0.6165257105020836,0.5907888803890784,6.681872241154624e-10,True,True,higher->higher,higher->lower
+depression,Family_background: Lower Middle class vs Middle class,1.1516995423485925,0.0678716041999327,1.36817951327218,0.0018351972111641,False,True,higher->higher,higher->higher
+depression,Family_background: Rich class vs Middle class,0.5578278411747385,1.22169948466438e-07,0.3600552989231832,3.998701996884224e-12,False,False,higher->lower,higher->lower
+depression,Relationship_status: Complicated vs Single,0.272061670004881,6.050103798611624e-10,0.2366995225028166,3.9257285586326736e-11,False,False,higher->lower,higher->lower
+depression,Relationship_status: In a Relationship vs Single,0.230889201942988,3.711004675512216e-58,0.2169485569027388,2.5717812520902662e-51,False,False,higher->lower,higher->lower
+depression,Marital_status: Married vs Unmarried,0.3163886572143454,8.121891802585683e-22,0.4951797969139292,1.1690205550535406e-07,False,False,higher->lower,higher->lower
+depression,Marital_status: Separated vs Unmarried,0.5800458715596333,0.0184228921992325,0.6890684138853741,0.1410196073783141,False,True,higher->lower,higher->lower
+depression,Living_style: Bachelor vs Family,1.1761852582365389,0.017279823494096,0.969743372575894,0.7202756339693812,True,True,higher->higher,higher->lower
+depression,friend_circle[T.Yes],0.607202040613255,5.969115505838497e-12,0.6790202001932805,1.3614660429378032e-06,False,False,higher->lower,higher->lower
+depression,Home_division: Barisal vs Dhaka,1.3212505973103958,0.0371282590554046,1.3382733400172075,0.0428684692692547,False,False,higher->higher,higher->higher
+depression,Home_division: Chittagong vs Dhaka,1.5205730152719918,0.0007808091428032,1.5923389521987927,0.000633354940174,False,False,higher->higher,higher->higher
+depression,Home_division: Khulna vs Dhaka,1.5582938828552857,6.32281787092845e-05,1.6856014677227535,1.7548906868389298e-05,False,False,higher->higher,higher->higher
+depression,Home_division: Mymensingh vs Dhaka,1.334843255680183,0.0337419000686457,1.3401654984830569,0.0453595090225358,False,False,higher->higher,higher->higher
+depression,Home_division: Rajshahi vs Dhaka,1.5975942851139815,4.716815745680127e-05,1.7468868328570069,1.037160782497967e-05,False,False,higher->higher,higher->higher
+depression,Home_division: Rangpur vs Dhaka,1.6272462532850334,0.0001460632086398,1.6238016094311296,0.0005028611178038,False,False,higher->higher,higher->higher
+depression,Home_division: Sylhet vs Dhaka,1.070046439628482,0.5951560756308141,1.1892825946245495,0.2101718813494396,False,False,higher->higher,higher->higher
+depression,Age,0.9261925391200054,0.0237120880287954,1.0112460707875075,0.7845529549792956,True,True,higher->lower,higher->higher
+depression,Current_semester,0.9605307379748677,0.2343756535248514,1.023375339197102,0.5532235268600346,True,False,higher->lower,higher->higher
+depression,CGPA,0.8083930428347655,1.54752810401086e-10,0.7947929228932243,2.2157909782327887e-10,False,False,higher->lower,higher->lower
+depression,Cost_without_study,1.0416228709573765,0.2235096584282747,1.473642470771104,1.1876289648094294e-12,False,True,higher->higher,higher->higher

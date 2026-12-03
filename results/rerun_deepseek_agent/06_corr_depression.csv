@@ -1,0 +1,5 @@
+,Age,Current_semester,CGPA,Cost_without_study
+Age,1.0,0.325,-0.065,-0.063
+Current_semester,0.325,1.0,-0.008,0.014
+CGPA,-0.065,-0.008,1.0,0.082
+Cost_without_study,-0.063,0.014,0.082,1.0

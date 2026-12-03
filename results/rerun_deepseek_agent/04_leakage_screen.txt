@@ -1,0 +1,119 @@
+
+==============================================================================
+DEPRESSION LEAKAGE SCREEN
+==============================================================================
+   dataset            variable        type      auc direction  threshold_acc  n_unique  min_rate  max_rate  cramers_v       leakage_flag
+depression                CGPA     numeric 0.560282         -       0.730959       169       NaN       NaN        NaN                   
+depression                 Age     numeric 0.525000         -       0.731631        12       NaN       NaN        NaN                   
+depression  Cost_without_study     numeric 0.522498         +       0.731183      1970       NaN       NaN        NaN                   
+depression    Current_semester     numeric 0.511230         -       0.730959        14       NaN       NaN        NaN                   
+depression              Gender categorical      NaN                      NaN         2  0.266044  0.272727   0.007495                   
+depression   Family_background categorical      NaN                      NaN         3  0.175857  0.305821   0.092663                   
+depression Relationship_status categorical      NaN                      NaN         3  0.114619  0.359258   0.264397                   
+depression      Marital_status categorical      NaN                      NaN         3  0.120000  0.301188   0.152501                   
+depression        Living_style categorical      NaN                      NaN         2  0.251613  0.283381   0.035649                   
+depression       friend_circle categorical      NaN                      NaN         2  0.240435  0.342674   0.103492                   
+depression    Health_condition categorical      NaN                      NaN         4  0.000000  1.000000   0.813268 perfect separation
+depression       Home_division categorical      NaN                      NaN         8  0.223969  0.319559   0.089703                   
+
+==============================================================================
+STRESS LEAKAGE SCREEN (main outcome: class 2 vs 0+1)
+==============================================================================
+    dataset                        variable    type      auc direction  threshold_acc  n_unique  min_rate  max_rate leakage_flag
+stress_main             sleep_hours_per_day numeric 0.588016         -       0.562285        61       NaN       NaN             
+stress_main socioeconomic_deprivation_index numeric 0.565288         +       0.550368         3       NaN       NaN             
+stress_main            study_hours_per_week numeric 0.557298         +       0.550902        37       NaN       NaN             
+stress_main                first_generation numeric 0.541111         +       0.541061         2       NaN       NaN             
+stress_main                 final_score_pct numeric 0.539837         -       0.546768      1472       NaN       NaN             
+stress_main                   gpa_score_avg numeric 0.519945         -       0.515179       800       NaN       NaN             
+stress_main        missed_submissions_count numeric 0.519576         +       0.517085        21       NaN       NaN             
+stress_main          first_assessment_score numeric 0.519012         -       0.514332      9215       NaN       NaN             
+stress_main              scholarship_holder numeric 0.515523         +       0.515643         2       NaN       NaN             
+stress_main                       pass_rate numeric 0.514894         -       0.511711       141       NaN       NaN             
+stress_main                 admission_grade numeric 0.513766         -       0.511187      1602       NaN       NaN             
+stress_main                 attendance_rate numeric 0.512374         -       0.509432       888       NaN       NaN             
+stress_main       prior_qualification_grade numeric 0.511908         -       0.509846      1448       NaN       NaN             
+stress_main     longest_inactivity_gap_days numeric 0.508418         +       0.508656         2       NaN       NaN             
+stress_main              tuition_up_to_date numeric 0.506641         -       0.506478         2       NaN       NaN             
+stress_main           lms_active_days_ratio numeric 0.505548         -       0.505752       240       NaN       NaN             
+stress_main            lms_engagement_score numeric 0.505548         -       0.505752       244       NaN       NaN             
+stress_main                 gpa_score_trend numeric 0.503464         +       0.503695       342       NaN       NaN             
+stress_main                             age numeric 0.502157         +       0.503211        16       NaN       NaN             
+stress_main           international_student numeric 0.501342         +       0.502042         2       NaN       NaN             
+stress_main                  gender_encoded numeric 0.500966         +       0.501870         3       NaN       NaN             
+stress_main                      study_load numeric 0.500883         +       0.503141        24       NaN       NaN             
+stress_main                engagement_trend numeric 0.500000         +       0.503494         1       NaN       NaN             
+stress_main                  prior_attempts numeric 0.500000         +       0.503494         1       NaN       NaN             
+stress_main        submission_lateness_days numeric 0.500000         +       0.503494         1       NaN       NaN             
+stress_main                 disability_flag numeric 0.500000         +       0.503494         1       NaN       NaN             
+stress_main            social_support_score numeric 0.500000         +       0.503494         1       NaN       NaN             
+stress_main         academic_pressure_score numeric 0.500000         +       0.503494         1       NaN       NaN             
+stress_main   extracurricular_participation numeric 0.500000         +       0.503494         1       NaN       NaN             
+
+==============================================================================
+STRESS LEAKAGE SCREEN (sensitivity outcome: 1+2 vs 0)
+==============================================================================
+                       variable      auc direction  threshold_acc
+            sleep_hours_per_day 0.606634         -       0.906736
+socioeconomic_deprivation_index 0.573001         +       0.906736
+           study_hours_per_week 0.566598         +       0.906726
+               first_generation 0.550939         +       0.906726
+                final_score_pct 0.547947         -       0.906726
+         first_assessment_score 0.525642         -       0.906726
+                  gpa_score_avg 0.525501         -       0.906726
+       missed_submissions_count 0.524257         +       0.906726
+             scholarship_holder 0.520753         +       0.906726
+                admission_grade 0.518037         -       0.906736
+                      pass_rate 0.517289         -       0.906726
+      prior_qualification_grade 0.515440         -       0.906726
+                attendance_rate 0.513970         -       0.906726
+             tuition_up_to_date 0.509349         -       0.906726
+    longest_inactivity_gap_days 0.508938         +       0.906726
+                            age 0.505530         +       0.906726
+           lms_engagement_score 0.504860         -       0.906726
+          lms_active_days_ratio 0.504860         -       0.906726
+          international_student 0.503416         +       0.906726
+                 gender_encoded 0.501126         +       0.906726
+                     study_load 0.500521         +       0.906726
+                gpa_score_trend 0.500418         -       0.906726
+               engagement_trend 0.500000         +       0.906726
+       submission_lateness_days 0.500000         +       0.906726
+                 prior_attempts 0.500000         +       0.906726
+                disability_flag 0.500000         +       0.906726
+           social_support_score 0.500000         +       0.906726
+        academic_pressure_score 0.500000         +       0.906726
+  extracurricular_participation 0.500000         +       0.906726
+
+==============================================================================
+NEAR-DUPLICATE CHECK AMONG EXCLUDED / CANDIDATE COLUMNS
+==============================================================================
+r(stress_level_scale, anxiety_score) = +1.0000
+r(depression_score, stress_level_scale) = +1.0000
+r(burnout_score, stress_level_scale) = +1.0000
+r(needs_help_score, stress_level_scale) = +0.3959
+r(gpa_score_avg, final_score_pct) = +0.8734
+r(gpa_score_avg, first_assessment_score) = +0.9491
+
+==============================================================================
+DECISIONS (evidence-based, applied in later scripts)
+==============================================================================
+
+stress:
+  - student_id: metadata: unique identifier, no substantive content
+  - source_dataset: constant: dropout_risk_2026 in every row
+  - stress_level_scale: source of the target: 3class reproduces it exactly (0 violations)
+  - anxiety_score: exactly identical to stress_level_scale (r=1.0, equal vectors)
+  - depression_score: exact linear transform 0.9*stress_level_scale
+  - burnout_score: exact linear transform 0.95*stress_level_scale
+  - at_risk: derived risk label (co-outcome); see AUC evidence below
+  - needs_help_score: derived composite index; see AUC evidence below
+  - needs_help_band: binned version of needs_help_score
+
+depression:
+
+at_risk AUC = 0.5494 ; needs_help_score AUC = 0.7900
+-> at_risk is NOT a near-perfect separator of the 3-class outcome (AUC ~0.55); it is excluded because it is a derived risk label, not an observed student attribute. needs_help_score is excluded as a derived composite for the same reason.
+
+gpa_score_trend / lms_engagement_score / lms_active_days_ratio: screen results above. They are retained unless their AUC>=0.95 or threshold accuracy>=0.999; the numbers, not the dictionary, decide.
+
+wrote results/rerun_deepseek_agent/04_leakage_screen.csv  rows=70

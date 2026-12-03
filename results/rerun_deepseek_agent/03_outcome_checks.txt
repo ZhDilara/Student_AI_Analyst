@@ -1,0 +1,133 @@
+
+==============================================================================
+A. DEPRESSION OUTCOME
+==============================================================================
+n = 4464  positive (Yes) = 1201  negative (No) = 3263
+prevalence = 26.90%
+justification: 'Depression' is the only mental-health outcome column in the file; binary Yes/No, no competing target.
+
+Health_condition x Depression (counts):
+Depression          No   Yes   All
+Health_condition                  
+Abnormal           397   484   881
+Critical             0   634   634
+Good              1162     0  1162
+Normal            1704    83  1787
+All               3263  1201  4464
+
+Health_condition row-% with Depression = Yes:
+Depression           No    Yes
+Health_condition              
+Abnormal          0.451  0.549
+Critical          0.000  1.000
+Good              1.000  0.000
+Normal            0.954  0.046
+
+==============================================================================
+B. STRESS OUTCOME
+==============================================================================
+stress_level_3class counts:
+stress_level_3class
+0     9251
+1    40290
+2    49640
+
+MAIN  : class 2 vs {0,1}  -> positive = 49640 (50.05%)
+SENS  : {1,2} vs class 0  -> positive = 89930 (90.67%)
+
+treatment of stress_level_3class: it is NOT used as a 3-level nominal outcome. The main analysis collapses it to a binary contrast (class 2 vs 0+1) because the hypothesis is about high distress; the sensitivity analysis collapses the other way (1+2 vs 0) to test whether results depend on the cut point.
+
+stress_level_3class x stress_level_scale (check of data-derived bins):
+stress_level_3class     0      1      2    All
+stress_level_scale                            
+1                    1299      0      0   1299
+2                    2553      0      0   2553
+3                    5399      0      0   5399
+4                       0   9594      0   9594
+5                       0  13911      0  13911
+6                       0  16785      0  16785
+7                       0      0  16870  16870
+8                       0      0  13982  13982
+9                       0      0   9648   9648
+10                      0      0   9140   9140
+All                  9251  40290  49640  99181
+
+==============================================================================
+C. LEAKAGE CANDIDATES: stress-level scores
+==============================================================================
+stress_level_scale     corr with stress_level_scale (pearson) = 1.000000  exact_linear=1.0000*scale+0.0000
+anxiety_score          corr with stress_level_scale (pearson) = 1.000000  exact_linear=1.0000*scale+0.0000
+depression_score       corr with stress_level_scale (pearson) = 1.000000  exact_linear=0.9000*scale+-0.0000
+burnout_score          corr with stress_level_scale (pearson) = 1.000000  exact_linear=0.9500*scale+0.0000
+
+anxiety_score identical to stress_level_scale: True
+AUC of each score for MAIN outcome:
+  stress_level_scale     AUC=1.000000  (direction +)
+  anxiety_score          AUC=1.000000  (direction +)
+  depression_score       AUC=1.000000  (direction +)
+  burnout_score          AUC=1.000000  (direction +)
+
+==============================================================================
+D. LEAKAGE CANDIDATES: derived labels
+==============================================================================
+at_risk x stress_level_3class row-%:
+stress_level_3class      0      1      2
+at_risk                                 
+0                    0.108  0.428  0.464
+1                    0.062  0.360  0.578
+AUC at_risk            for MAIN outcome = 0.5494
+AUC needs_help_score   for MAIN outcome = 0.7900
+
+needs_help_band x stress_level_3class row-%:
+stress_level_3class      0      1      2
+needs_help_band                         
+Amber                0.164  0.066  0.770
+Green                0.115  0.458  0.426
+Red                  0.034  0.363  0.603
+
+is at_risk a deterministic function of needs_help_score?
+  band=Green  n= 62964 at_risk rate=0.000
+  band=Amber  n=  5828 at_risk rate=0.230
+  band=Red    n= 30389 at_risk rate=1.000
+  -> if rates are strictly 0/1 within band, at_risk is a band-based label; mixed rates mean it is not a simple band transform.
+
+needs_help_score distribution by outcome (main):
+            mean       std     min     50%  max
+y_main                                         
+0       0.349288  0.279779  0.0000  0.2229  1.0
+1       0.548373  0.296629  0.0569  0.3825  1.0
+
+==============================================================================
+E. ACADEMIC / LMS SCREEN (potential target proxies)
+==============================================================================
+gpa_score_avg              AUC=0.5199  r(scale)=-0.0440
+gpa_score_trend            AUC=0.5035  r(scale)=+0.0058
+final_score_pct            AUC=0.5398  r(scale)=-0.1011
+first_assessment_score     AUC=0.5190  r(scale)=-0.0430
+pass_rate                  AUC=0.5149  r(scale)=-0.0332
+attendance_rate            AUC=0.5124  r(scale)=-0.0265
+lms_engagement_score       AUC=0.5055  r(scale)=-0.0098
+lms_active_days_ratio      AUC=0.5055  r(scale)=-0.0098
+study_hours_per_week       AUC=0.5573  r(scale)=+0.1300
+study_load                 AUC=0.5009  r(scale)=+0.0030
+missed_submissions_count   AUC=0.5196  r(scale)=+0.0322
+sleep_hours_per_day        AUC=0.5880  r(scale)=-0.1865
+
+==============================================================================
+F. DEPRESSION leakage candidate: Health_condition
+==============================================================================
+Health_condition ordinal-coded AUC = 0.9244
+y                     0      1
+Health_condition              
+Abnormal          0.451  0.549
+Critical          0.000  1.000
+Good              1.000  0.000
+Normal            0.954  0.046
+min category rate = 0.000  max category rate = 1.000
+perfect separation (0% and 100% categories) = True
+
+==============================================================================
+G. CLASS COUNTS RECAP (for downstream scripts)
+==============================================================================
+depression rows=4464 events=1201 non_events=3263
+stress rows=99181 main_events=49640 sens_events=89930

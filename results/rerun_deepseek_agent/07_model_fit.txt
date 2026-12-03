@@ -1,0 +1,168 @@
+
+==============================================================================
+A. DEPRESSION: MAIN MODEL
+==============================================================================
+                                                 term       OR    OR_lo    OR_hi            p
+                                            Intercept 2.760840 0.904983 8.422521 7.433858e-02
+                                       Gender[T.Male] 0.590789 0.499880 0.698230 6.681872e-10
+Family_background: Lower Middle class vs Middle class 1.368180 1.123312 1.666425 1.835197e-03
+        Family_background: Rich class vs Middle class 0.360055 0.269793 0.480516 3.998702e-12
+           Relationship_status: Complicated vs Single 0.236700 0.154365 0.362949 3.925729e-11
+     Relationship_status: In a Relationship vs Single 0.216949 0.177845 0.264650 2.571781e-51
+                 Marital_status: Married vs Unmarried 0.495180 0.381811 0.642211 1.169021e-07
+               Marital_status: Separated vs Unmarried 0.689068 0.419672 1.131397 1.410196e-01
+                     Living_style: Bachelor vs Family 0.969743 0.819643 1.147332 7.202756e-01
+                                 friend_circle[T.Yes] 0.679020 0.580324 0.794502 1.361466e-06
+                      Home_division: Barisal vs Dhaka 1.338273 1.009401 1.774296 4.286847e-02
+                   Home_division: Chittagong vs Dhaka 1.592339 1.219401 2.079335 6.333549e-04
+                       Home_division: Khulna vs Dhaka 1.685601 1.328171 2.139221 1.754891e-05
+                   Home_division: Mymensingh vs Dhaka 1.340165 1.006067 1.785213 4.535951e-02
+                     Home_division: Rajshahi vs Dhaka 1.746887 1.363251 2.238482 1.037161e-05
+                      Home_division: Rangpur vs Dhaka 1.623802 1.235756 2.133699 5.028611e-04
+                       Home_division: Sylhet vs Dhaka 1.189283 0.906842 1.559691 2.101719e-01
+                                                  Age 1.005544 0.966468 1.046200 7.845530e-01
+                                     Current_semester 1.009003 0.979549 1.039341 5.532235e-01
+                                                 CGPA 0.551184 0.458554 0.662525 2.215791e-10
+                                   Cost_without_study 1.000058 1.000042 1.000075 1.187629e-12
+
+{'model': 'depression_main', 'n': 4464, 'events': 1201, 'pseudo_R2': 0.11409319148661401, 'llr_p': 7.986990591424507e-113, 'AIC': 4647.652422499905, 'AUC': np.float64(0.7267911636615008), 'converged': True}
+note: Health_condition excluded before fitting (perfect separation, 03/04).
+
+==============================================================================
+B. DEPRESSION: STANDARDISED REFIT (continuous predictors z-scored)
+==============================================================================
+              term       OR    OR_lo    OR_hi            p
+               Age 1.011246 0.933335 1.095661 7.845530e-01
+  Current_semester 1.023375 0.948122 1.104602 5.532235e-01
+              CGPA 0.794793 0.740364 0.853223 2.215791e-10
+Cost_without_study 1.473642 1.324194 1.639957 1.187629e-12
+
+==============================================================================
+C. DEPRESSION: SENSITIVITY, EXCLUDING FLAGGED CONTRADICTION/IMPOSSIBLE ROWS
+==============================================================================
+rows excluded: 387 ; remaining n = 4077
+                                                 term       OR    OR_lo     OR_hi            p
+                                            Intercept 3.340455 1.017450 10.967266 4.675813e-02
+                                       Gender[T.Male] 0.570873 0.478341  0.681304 5.196425e-10
+Family_background: Lower Middle class vs Middle class 1.315443 1.072598  1.613271 8.463222e-03
+        Family_background: Rich class vs Middle class 0.349098 0.257066  0.474078 1.580430e-11
+           Relationship_status: Complicated vs Single 0.212954 0.135670  0.334263 1.770502e-11
+     Relationship_status: In a Relationship vs Single 0.193736 0.154753  0.242539 1.688827e-46
+                 Marital_status: Married vs Unmarried 0.697284 0.445589  1.091149 1.145291e-01
+               Marital_status: Separated vs Unmarried 1.150078 0.602418  2.195620 6.716914e-01
+                     Living_style: Bachelor vs Family 1.053946 0.880025  1.262240 5.679948e-01
+                                 friend_circle[T.Yes] 0.635189 0.538359  0.749434 7.532824e-08
+                      Home_division: Barisal vs Dhaka 1.390036 1.033072  1.870344 2.964259e-02
+                   Home_division: Chittagong vs Dhaka 1.599068 1.207464  2.117677 1.055233e-03
+                       Home_division: Khulna vs Dhaka 1.761052 1.368082  2.266898 1.119465e-05
+                   Home_division: Mymensingh vs Dhaka 1.321688 0.978560  1.785134 6.896620e-02
+                     Home_division: Rajshahi vs Dhaka 1.882467 1.451711  2.441038 1.828175e-06
+                      Home_division: Rangpur vs Dhaka 1.814360 1.365245  2.411217 4.033457e-05
+                       Home_division: Sylhet vs Dhaka 1.221513 0.922667  1.617152 1.621952e-01
+                                                  Age 0.995832 0.954050  1.039443 8.485218e-01
+                                     Current_semester 1.008414 0.976755  1.041098 6.066837e-01
+                                                 CGPA 0.558657 0.460712  0.677424 3.221477e-09
+                                   Cost_without_study 1.000059 1.000042  1.000076 7.343646e-12
+
+{'model': 'depression_sensitivity', 'n': 4077, 'events': 1123, 'pseudo_R2': 0.11872757253579047, 'llr_p': 6.4544919090457736e-108, 'AIC': 4271.633903815497, 'AUC': np.float64(0.7307238747165653), 'converged': True}
+
+==============================================================================
+D. STRESS: MAIN MODEL (class 2 vs 0+1)
+==============================================================================
+                                       term       OR    OR_lo    OR_hi             p
+                                  Intercept 1.505788 1.213489 1.868493  2.013959e-04
+                     gender_encoded: 1 vs 0 1.008399 0.982635 1.034839  5.264660e-01
+                     gender_encoded: 2 vs 0 1.038354 0.947687 1.137695  4.194626e-01
+socioeconomic_deprivation_index: 5.0 vs 2.0 1.275817 1.233676 1.319397  7.504809e-46
+socioeconomic_deprivation_index: 8.5 vs 2.0 1.683630 1.622847 1.746689 1.040094e-169
+       longest_inactivity_gap_days: 14 vs 4 0.984408 0.940961 1.029862  4.950335e-01
+                                        age 0.999598 0.995830 1.003380  8.345862e-01
+                      international_student 1.018412 0.985100 1.052851  2.822746e-01
+                           first_generation 1.386432 1.350543 1.423275 1.125909e-131
+                         scholarship_holder 1.026922 0.999442 1.055158  5.490150e-02
+                         tuition_up_to_date 1.078835 1.044670 1.114118  3.809950e-06
+                            admission_grade 1.000703 0.999773 1.001634  1.383785e-01
+                  prior_qualification_grade 0.999491 0.998461 1.000521  3.324664e-01
+                              gpa_score_avg 1.013885 1.012145 1.015629  9.278145e-56
+                                  pass_rate 1.193268 1.026213 1.387517  2.166321e-02
+                       study_hours_per_week 1.027309 1.024589 1.030038  3.239059e-88
+                                 study_load 0.999564 0.996179 1.002961  8.011321e-01
+                            attendance_rate 1.001459 1.000132 1.002787  3.110119e-02
+                   missed_submissions_count 0.990659 0.985376 0.995971  5.827294e-04
+                        sleep_hours_per_day 0.786086 0.777563 0.794703  0.000000e+00
+                            final_score_pct 0.985678 0.984507 0.986850 3.509701e-125
+                            gpa_score_trend 1.000624 0.999344 1.001906  3.394674e-01
+                       lms_engagement_score 1.001051 1.000081 1.002021  3.361058e-02
+
+{'model': 'stress_main', 'n': 99181, 'events': 49640, 'pseudo_R2': 0.04006129165248273, 'llr_p': 0.0, 'AIC': 132031.7764906164, 'AUC': np.float64(0.6324820791204921), 'converged': True}
+note: lms_active_days_ratio dropped (r=0.99999 with lms_engagement_score) and first_assessment_score dropped (VIF 10.1, r=0.949 with protected gpa_score_avg).
+
+==============================================================================
+E. STRESS: STANDARDISED REFIT
+==============================================================================
+                     term       OR    OR_lo    OR_hi             p
+                      age 0.998634 0.985900 1.011532  8.345862e-01
+          admission_grade 1.009981 0.996801 1.023335  1.383785e-01
+prior_qualification_grade 0.993618 0.980836 1.006567  3.324664e-01
+            gpa_score_avg 1.282033 1.242956 1.322338  9.278145e-56
+                pass_rate 1.027312 1.003954 1.051214  2.166321e-02
+     study_hours_per_week 1.147810 1.132340 1.163492  3.239059e-88
+               study_load 0.998335 0.985470 1.011367  8.011321e-01
+          attendance_rate 1.025719 1.002309 1.049675  3.110119e-02
+ missed_submissions_count 0.976012 0.962602 0.989610  5.827294e-04
+      sleep_hours_per_day 0.748389 0.738628 0.758278  0.000000e+00
+          final_score_pct 0.711575 0.691911 0.731799 3.509701e-125
+          gpa_score_trend 1.006950 0.992741 1.021363  3.394674e-01
+     lms_engagement_score 1.014573 1.001122 1.028204  3.361058e-02
+
+==============================================================================
+F. STRESS: SENSITIVITY (1+2 vs class 0)
+==============================================================================
+                                       term        OR     OR_lo     OR_hi             p
+                                  Intercept 19.741043 13.633390 28.584876  3.511713e-56
+                     gender_encoded: 1 vs 0  1.024890  0.980802  1.070958  2.731245e-01
+                     gender_encoded: 2 vs 0  0.876910  0.756666  1.016261  8.088010e-02
+socioeconomic_deprivation_index: 5.0 vs 2.0  1.280895  1.215365  1.349958  2.476231e-20
+socioeconomic_deprivation_index: 8.5 vs 2.0  1.698176  1.595926  1.806977  1.048653e-62
+       longest_inactivity_gap_days: 14 vs 4  0.966341  0.894657  1.043768  3.839393e-01
+                                        age  1.002116  0.995714  1.008559  5.180438e-01
+                      international_student  1.047369  0.989241  1.108913  1.121376e-01
+                           first_generation  1.501910  1.433894  1.573152  2.579040e-66
+                         scholarship_holder  1.057924  1.010699  1.107355  1.566065e-02
+                         tuition_up_to_date  1.058985  1.001434  1.119844  4.440638e-02
+                            admission_grade  0.999874  0.998297  1.001454  8.758793e-01
+                  prior_qualification_grade  0.999124  0.997377  1.000874  3.262004e-01
+                              gpa_score_avg  1.016302  1.013311  1.019301  5.726375e-27
+                                  pass_rate  1.328766  1.027878  1.717732  3.001749e-02
+                       study_hours_per_week  1.034343  1.029341  1.039370  1.984034e-42
+                                 study_load  0.999196  0.993459  1.004967  7.843825e-01
+                            attendance_rate  1.001377  0.999096  1.003664  2.369933e-01
+                   missed_submissions_count  0.988901  0.979986  0.997898  1.571532e-02
+                        sleep_hours_per_day  0.750678  0.737113  0.764492 1.297471e-208
+                            final_score_pct  0.981672  0.979558  0.983791  1.787202e-63
+                            gpa_score_trend  0.999164  0.996997  1.001336  4.504159e-01
+                       lms_engagement_score  1.001324  0.999684  1.002967  1.137112e-01
+
+{'model': 'stress_sens', 'n': 99181, 'events': 89930, 'pseudo_R2': 0.04342455566902792, 'llr_p': 0.0, 'AIC': 58877.004151542526, 'AUC': np.float64(0.6574642815128446), 'converged': True}
+
+==============================================================================
+F2. STRESS SENSITIVITY: EXCLUDE 2 ROWS WITH admission_grade < 10
+==============================================================================
+rows excluded: 2 ; remaining n = 99179
+  gpa_score_avg: OR=1.01389 p=8.84e-56
+  final_score_pct: OR=0.98568 p=3.71e-125
+  sleep_hours_per_day: OR=0.78609 p=0
+  study_hours_per_week: OR=1.02732 p=2.93e-88
+  first_generation: OR=1.38632 p=1.32e-131
+  C(socioeconomic_deprivation_index, Treatment(reference=2.0))[T.8.5]: OR=1.68349 p=1.18e-169
+
+{'model': 'stress_drop_lowgrade', 'n': 99179, 'events': 49639, 'pseudo_R2': 0.04005830016768841, 'llr_p': 0.0, 'AIC': 132029.52627626283, 'AUC': np.float64(0.6324782962866746), 'converged': True}
+
+==============================================================================
+G. MODEL FIT SUMMARY
+==============================================================================
+                 model     n  events  pseudo_R2         llr_p           AIC      AUC  converged
+       depression_main  4464    1201   0.114093 7.986991e-113   4647.652422 0.726791       True
+depression_sensitivity  4077    1123   0.118728 6.454492e-108   4271.633904 0.730724       True
+           stress_main 99181   49640   0.040061  0.000000e+00 132031.776491 0.632482       True
+           stress_sens 99181   89930   0.043425  0.000000e+00  58877.004152 0.657464       True

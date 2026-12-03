@@ -1,0 +1,23 @@
+model,term,OR_bivariate_SD,p_bivariate,OR_adjusted_SD,p_adjusted,sign_change,significance_change,direction_bivariate,direction_adjusted
+stress,gender_encoded: 1 vs 0,1.0049646249623383,0.6997501668728745,1.008399430603424,0.5264659638517044,False,False,higher->higher,higher->higher
+stress,gender_encoded: 2 vs 0,1.0403949249749744,0.381970600970521,1.0383535843700555,0.4194626063425726,False,False,higher->higher,higher->higher
+stress,socioeconomic_deprivation_index: 5.0 vs 2.0,1.3479410705546118,9.951998994503344e-75,1.2758171017431084,7.504808761985591e-46,False,False,higher->higher,higher->higher
+stress,socioeconomic_deprivation_index: 8.5 vs 2.0,1.8815240938550624,2.109720029060637e-307,1.683629656568838,1.0400937895996422e-169,False,False,higher->higher,higher->higher
+stress,longest_inactivity_gap_days: 14 vs 4,1.0698306880911368,1.11040750353331e-07,0.9844084251093476,0.4950335311380636,True,True,higher->higher,higher->lower
+stress,age,1.0080811222555193,0.205029138464255,0.9986336197685846,0.83458617355149,True,False,higher->higher,higher->lower
+stress,international_student,1.0182898329534436,0.2720897411341574,1.0184120593438832,0.2822745655781128,False,False,higher->higher,higher->higher
+stress,first_generation,1.4026319744733973,2.9313680289856252e-151,1.3864322415973886,1.1259090313766807e-131,False,False,higher->higher,higher->higher
+stress,scholarship_holder,1.1369750535026146,2.868176775293666e-23,1.0269224649977382,0.054901501259024,False,True,higher->higher,higher->higher
+stress,tuition_up_to_date,0.9243461814816204,3.603988666104147e-07,1.0788353170338774,3.809950191623136e-06,True,False,higher->lower,higher->higher
+stress,admission_grade,0.9533626543160232,5.716674898733114e-14,1.009980743481085,0.1383785046545532,True,True,higher->lower,higher->higher
+stress,prior_qualification_grade,0.9578588754083148,1.2427461581513324e-11,0.9936179752644566,0.3324663895913444,False,True,higher->lower,higher->lower
+stress,gpa_score_avg,0.9319390268355794,1.5495472226326403e-28,1.282032710693191,9.27814471458044e-56,True,False,higher->lower,higher->higher
+stress,pass_rate,0.9479220648245004,3.96901823380424e-17,1.027311940562747,0.0216632125967886,True,False,higher->lower,higher->higher
+stress,study_hours_per_week,1.2385137794813637,4.873897771822357e-243,1.1478102497570868,3.239058844752851e-88,False,False,higher->higher,higher->higher
+stress,study_load,1.003252155851954,0.6091633389869078,0.99833457906033,0.8011321144307364,True,False,higher->higher,higher->lower
+stress,attendance_rate,0.955727119066037,1.0366749423299644e-12,1.025718663423937,0.031101186486963,True,False,higher->lower,higher->higher
+stress,missed_submissions_count,1.0526246394643797,7.892162309788966e-16,0.9760124330707418,0.0005827293601909,True,False,higher->higher,higher->lower
+stress,sleep_hours_per_day,0.7285194494638813,0.0,0.7483887338444849,0.0,False,False,higher->lower,higher->lower
+stress,final_score_pct,0.8486957530729986,3.726749001595914e-145,0.7115753810951791,3.509701255339246e-125,False,False,higher->lower,higher->lower
+stress,gpa_score_trend,1.0132032934733173,0.0388929601158042,1.006950284895837,0.3394674264403313,False,True,higher->higher,higher->higher
+stress,lms_engagement_score,0.9839236574202402,0.0107172749015005,1.0145728275594454,0.0336105761020577,True,False,higher->lower,higher->higher

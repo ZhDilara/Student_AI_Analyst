@@ -1,0 +1,239 @@
+
+==============================================================================
+1. RAW SHAPE
+==============================================================================
+rows=4464  cols=13
+columns=['Gender', 'Age', 'Family_background', 'Relationship_status', 'Marital_status', 'Living_style', 'Current_semester', 'CGPA', 'friend_circle', 'Health_condition', 'Cost_without_study', 'Home_division', 'Depression']
+
+==============================================================================
+2. DTYPES AS PARSED
+==============================================================================
+Gender                     str
+Age                      int64
+Family_background          str
+Relationship_status        str
+Marital_status             str
+Living_style               str
+Current_semester         int64
+CGPA                   float64
+friend_circle              str
+Health_condition           str
+Cost_without_study       int64
+Home_division              str
+Depression                 str
+
+==============================================================================
+3. MISSING VALUES PER COLUMN (raw)
+==============================================================================
+                     n_missing  pct_missing
+Gender                       0          0.0
+Age                          0          0.0
+Family_background            0          0.0
+Relationship_status          0          0.0
+Marital_status               0          0.0
+Living_style                 0          0.0
+Current_semester             0          0.0
+CGPA                         0          0.0
+friend_circle                0          0.0
+Health_condition             0          0.0
+Cost_without_study           0          0.0
+Home_division                0          0.0
+Depression                   0          0.0
+total missing cells = 0
+
+==============================================================================
+4. BLANK-STRING CHECK (raw)
+==============================================================================
+blank strings per text column: {'Gender': 0, 'Family_background': 0, 'Relationship_status': 0, 'Marital_status': 0, 'Living_style': 0, 'friend_circle': 0, 'Health_condition': 0, 'Home_division': 0, 'Depression': 0}
+
+==============================================================================
+5. EXACT DUPLICATE ROWS
+==============================================================================
+duplicate full rows = 0
+rows after dropping exact duplicates: 4464 -> 4464
+
+==============================================================================
+6. WHITESPACE NORMALISATION
+==============================================================================
+rows after strip (unchanged): 4464
+
+==============================================================================
+7. CONSTANT / ZERO-VARIANCE COLUMNS
+==============================================================================
+constant columns: none
+
+==============================================================================
+8. CATEGORICAL VALUE COUNTS
+==============================================================================
+
+--- Gender (n_unique=2) ---
+Gender
+Female    2462
+Male      2002
+
+--- Family_background (n_unique=3) ---
+Family_background
+Middle class          2642
+Lower Middle class    1151
+Rich class             671
+
+--- Relationship_status (n_unique=3) ---
+Relationship_status
+Single               2803
+In a Relationship    1457
+Complicated           204
+
+--- Marital_status (n_unique=3) ---
+Marital_status
+Unmarried    3619
+Married       725
+Separated     120
+
+--- Living_style (n_unique=2) ---
+Living_style
+Bachelor    2449
+Family      2015
+
+--- friend_circle (n_unique=2) ---
+friend_circle
+Yes    3215
+No     1249
+
+--- Health_condition (n_unique=4) ---
+Health_condition
+Normal      1787
+Good        1162
+Abnormal     881
+Critical     634
+
+--- Home_division (n_unique=8) ---
+Home_division
+Dhaka         1527
+Khulna         548
+Rajshahi       488
+Sylhet         445
+Chittagong     400
+Rangpur        363
+Barisal        355
+Mymensingh     338
+
+--- Depression (n_unique=2) ---
+Depression
+No     3263
+Yes    1201
+
+==============================================================================
+9. NUMERIC SUMMARY
+==============================================================================
+                     count          mean          std    min         1%       5%      25%      50%      75%       95%       99%      max
+Age                 4464.0     22.619176     2.022980  17.00    18.0000    20.00    21.00    23.00     24.0     26.00     28.00     28.0
+Current_semester    4464.0      5.401210     2.578476   0.00     1.0000     2.00     3.00     5.00      7.0     10.00     11.00     13.0
+CGPA                4464.0      3.412753     0.385605   2.25     2.4426     2.66     3.15     3.49      3.7      3.93      4.00      4.0
+Cost_without_study  4464.0  11242.978271  6640.144019   0.00  1000.0000  3000.00  6100.00  9500.00  15439.0  25029.75  29163.48  32000.0
+
+value counts of low-cardinality numeric columns:
+--- Age ---
+Age
+17      14
+18      86
+19      65
+20     513
+21     726
+22     614
+23    1161
+24     430
+25     523
+26     187
+27      83
+28      62
+--- Current_semester ---
+Current_semester
+0      42
+1      88
+2     543
+3     511
+4     553
+5     752
+6     500
+7     404
+8     511
+9     286
+10    114
+11    119
+12     40
+13      1
+
+==============================================================================
+10. IMPOSSIBLE / OUT-OF-RANGE VALUES
+==============================================================================
+Age < 15: 0
+Age > 60: 0
+Current_semester < 1: 42
+Current_semester > 16: 0
+CGPA < 0: 0
+CGPA > 4: 0
+Cost_without_study < 0: 0
+
+Cost_without_study quantiles (0.5,0.99,0.999,1.0):
+0.500     9500.000
+0.990    29163.480
+0.999    30535.381
+1.000    32000.000
+
+==============================================================================
+11. CROSS-COLUMN CONTRADICTIONS (crosstabs)
+==============================================================================
+Relationship_status x Marital_status
+Marital_status       Married  Separated  Unmarried   All
+Relationship_status                                     
+Complicated               23         30        151   204
+In a Relationship        501         50        906  1457
+Single                   201         40       2562  2803
+All                      725        120       3619  4464
+
+Living_style x Marital_status
+Marital_status  Married  Separated  Unmarried   All
+Living_style                                       
+Bachelor            247         63       2139  2449
+Family              478         57       1480  2015
+All                 725        120       3619  4464
+
+Living_style x Relationship_status
+Relationship_status  Complicated  In a Relationship  Single   All
+Living_style                                                     
+Bachelor                      86                623    1740  2449
+Family                       118                834    1063  2015
+All                          204               1457    2803  4464
+
+A: Relationship=Single AND Marital in (Married,Separated): 241
+B: Marital != Unmarried AND Age < 18: 0
+C: Married AND Living_style=Bachelor: 247
+D: Current_semester = 0 (impossible semester): 42
+any contradiction flag (A|B|C): 348 (7.80%)
+any impossible flag (D): 42 (0.94%)
+
+==============================================================================
+12. OUTCOME PREVALENCE
+==============================================================================
+Depression
+No     3263
+Yes    1201
+Depression
+No     73.1
+Yes    26.9
+
+==============================================================================
+13. ROW COUNTS AFTER EVERY STEP
+==============================================================================
+raw rows                          : 4464
+after exact-duplicate removal      : 4464
+after whitespace strip             : unchanged
+after adding contradiction flags   : unchanged (no rows deleted)
+usable rows (all)                  : 4464
+rows with any contradiction flag   : 348
+rows with impossible semester flag : 42
+
+==============================================================================
+14. SAVE CLEAN FILE
+==============================================================================
+wrote results/rerun_deepseek_agent/01_depression_clean.csv  rows=4464 cols=15

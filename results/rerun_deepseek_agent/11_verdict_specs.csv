@@ -1,0 +1,4 @@
+dataset,measure,specification,OR,OR_lo,OR_hi,p,risk_diff_pp
+depression,CGPA,main,0.794793,0.740364,0.853223,2.215790978231491e-10,-3.792018
+stress,gpa_score_avg,full (with final_score_pct),1.282033,1.242956,1.322338,9.278144714504189e-56,5.848835
+stress,gpa_score_avg,without final_score_pct,0.991753,0.969651,1.014358,0.4713951810267537,-0.196949

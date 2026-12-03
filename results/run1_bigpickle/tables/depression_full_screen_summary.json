@@ -1,0 +1,994 @@
+{
+  "source_file": "data/raw/student_depression_dataset.csv",
+  "sha256": "563cf3a1890312822244bd4a6f12c2d78318cb7036e063b3d0c97a358c690556",
+  "original_report": "results/reports/depression_dataset_eda.md",
+  "rows_before_cleaning": 4464,
+  "rows_after_cleaning": 4464,
+  "columns": 13,
+  "missing_by_column": {
+    "Gender": 0,
+    "Age": 0,
+    "Family_background": 0,
+    "Relationship_status": 0,
+    "Marital_status": 0,
+    "Living_style": 0,
+    "Current_semester": 0,
+    "CGPA": 0,
+    "friend_circle": 0,
+    "Health_condition": 0,
+    "Cost_without_study": 0,
+    "Home_division": 0,
+    "Depression": 0
+  },
+  "duplicate_rows": 0,
+  "numeric_columns": [
+    "Age",
+    "Current_semester",
+    "CGPA",
+    "Cost_without_study"
+  ],
+  "target_candidates": [
+    {
+      "column": "Depression",
+      "matched": "depression",
+      "unique": 2,
+      "detail": "2 observed value(s)",
+      "status": "strong"
+    }
+  ],
+  "selected_target": "Depression",
+  "positive_label": "Yes",
+  "target_evidence": {
+    "source_scale": null,
+    "thresholds": [],
+    "agreement": null,
+    "target_counts": {
+      "No": 3263,
+      "Yes": 1201
+    },
+    "positive_rule": "explicit positive token"
+  },
+  "domains": {
+    "Gender": "demographic",
+    "Age": "demographic",
+    "Family_background": "socioeconomic",
+    "Relationship_status": "social",
+    "Marital_status": "demographic",
+    "Living_style": "social",
+    "Current_semester": "academic",
+    "CGPA": "academic",
+    "friend_circle": "social",
+    "Health_condition": "mental health",
+    "Cost_without_study": "socioeconomic",
+    "Home_division": "demographic",
+    "Depression": "mental health"
+  },
+  "range_checks": [
+    {
+      "column": "Age",
+      "min": 17.0,
+      "median": 23.0,
+      "max": 28.0,
+      "assumption": "plausible student age",
+      "outside": 0
+    },
+    {
+      "column": "Current_semester",
+      "min": 0.0,
+      "median": 5.0,
+      "max": 13.0,
+      "assumption": "observed semester range",
+      "outside": 42
+    },
+    {
+      "column": "CGPA",
+      "min": 2.25,
+      "median": 3.49,
+      "max": 4.0,
+      "assumption": "0-4 CGPA scale",
+      "outside": 0
+    },
+    {
+      "column": "Cost_without_study",
+      "min": 0.0,
+      "median": 9500.0,
+      "max": 32000.0,
+      "assumption": "non-negative cost",
+      "outside": 0
+    }
+  ],
+  "constant_checks": [],
+  "leakage_evidence": {
+    "separation_candidates": [
+      {
+        "column": "Health_condition",
+        "high_label": "Critical",
+        "high_n": 634,
+        "high_positive_rate": 1.0,
+        "low_label": "Good",
+        "low_n": 1162,
+        "low_positive_rate": 0.0,
+        "cramers_v": 0.8132675333079842
+      }
+    ],
+    "derived_candidates": [
+      {
+        "column": "Health_condition",
+        "reason": "perfect or near-perfect category separation suggests a derived outcome or circular definition"
+      }
+    ],
+    "leakage_columns": [
+      "Health_condition"
+    ]
+  },
+  "duplicate_concepts": {
+    "academic": {
+      "kind": "numeric",
+      "matrix": {
+        "CGPA": {
+          "CGPA": 1.0,
+          "Current_semester": -0.0079462222
+        },
+        "Current_semester": {
+          "CGPA": -0.0079462222,
+          "Current_semester": 1.0
+        }
+      },
+      "all_pairs": [
+        {
+          "a": "CGPA",
+          "b": "Current_semester",
+          "value": -0.007946222234353189
+        }
+      ],
+      "high_pairs": [],
+      "moderate_pairs": []
+    },
+    "demographic_numeric": {
+      "kind": "numeric",
+      "matrix": {
+        "Age": {
+          "Age": 1.0,
+          "Current_semester": 0.3253041068
+        },
+        "Current_semester": {
+          "Age": 0.3253041068,
+          "Current_semester": 1.0
+        }
+      },
+      "all_pairs": [
+        {
+          "a": "Age",
+          "b": "Current_semester",
+          "value": 0.32530410684670363
+        }
+      ],
+      "high_pairs": [],
+      "moderate_pairs": [
+        {
+          "a": "Age",
+          "b": "Current_semester",
+          "value": 0.32530410684670363
+        }
+      ]
+    },
+    "socioeconomic": {
+      "kind": "numeric",
+      "matrix": null,
+      "all_pairs": [],
+      "high_pairs": [],
+      "moderate_pairs": []
+    },
+    "social_categorical": {
+      "kind": "categorical",
+      "matrix": null,
+      "all_pairs": [
+        {
+          "a": "Relationship_status",
+          "b": "Marital_status",
+          "value": 0.274329397456839
+        },
+        {
+          "a": "Relationship_status",
+          "b": "Living_style",
+          "value": 0.18836727431371475
+        },
+        {
+          "a": "Marital_status",
+          "b": "Living_style",
+          "value": 0.18522657312457516
+        },
+        {
+          "a": "Marital_status",
+          "b": "friend_circle",
+          "value": 0.08536268180951853
+        },
+        {
+          "a": "friend_circle",
+          "b": "Living_style",
+          "value": 0.07342133463431351
+        },
+        {
+          "a": "Relationship_status",
+          "b": "friend_circle",
+          "value": 0.06975522152568488
+        }
+      ],
+      "high_pairs": [],
+      "moderate_pairs": []
+    },
+    "background_categorical": {
+      "kind": "categorical",
+      "matrix": null,
+      "all_pairs": [
+        {
+          "a": "Gender",
+          "b": "Family_background",
+          "value": 0.26414729254204594
+        },
+        {
+          "a": "Family_background",
+          "b": "Home_division",
+          "value": 0.15817419688587445
+        },
+        {
+          "a": "Gender",
+          "b": "Home_division",
+          "value": 0.12207441803653499
+        }
+      ],
+      "high_pairs": [],
+      "moderate_pairs": []
+    }
+  },
+  "associations": [
+    {
+      "column": "Health_condition",
+      "domain": "mental health",
+      "measure": "Cramer's V",
+      "effect": 0.8132675333079842,
+      "ci_low": 0.797147908953491,
+      "ci_high": 0.8269862637650575,
+      "p_value": 0.001996007984031936,
+      "direction": "highest=Critical (100.0%); lowest=Good (0.0%)",
+      "n": 4464,
+      "leakage": true,
+      "replicated": true,
+      "half_0": 0.8363907743212958,
+      "half_1": 0.7908385613912221,
+      "rank_agreement": 1.0,
+      "q_value": 0.003421727972626176,
+      "base_validated": false,
+      "validated": false,
+      "reason": "excluded as leakage or derived outcome",
+      "rank": 1
+    },
+    {
+      "column": "Relationship_status",
+      "domain": "social",
+      "measure": "Cramer's V",
+      "effect": 0.26439736746275455,
+      "ci_low": 0.2399535227703946,
+      "ci_high": 0.2868535554927027,
+      "p_value": 0.001996007984031936,
+      "direction": "highest=Single (35.9%); lowest=In a Relationship (11.5%)",
+      "n": 4464,
+      "leakage": false,
+      "replicated": true,
+      "half_0": 0.26190937841899953,
+      "half_1": 0.2679141867074408,
+      "rank_agreement": 0.5,
+      "q_value": 0.003421727972626176,
+      "base_validated": true,
+      "validated": true,
+      "reason": "passes base criteria and split-half replication",
+      "rank": 2
+    },
+    {
+      "column": "Marital_status",
+      "domain": "demographic",
+      "measure": "Cramer's V",
+      "effect": 0.15250139683968125,
+      "ci_low": 0.1295194035121981,
+      "ci_high": 0.17469871268496034,
+      "p_value": 0.001996007984031936,
+      "direction": "highest=Unmarried (30.1%); lowest=Married (12.0%)",
+      "n": 4464,
+      "leakage": false,
+      "replicated": true,
+      "half_0": 0.14159242723567692,
+      "half_1": 0.16332138946131217,
+      "rank_agreement": 1.0,
+      "q_value": 0.003421727972626176,
+      "base_validated": true,
+      "validated": true,
+      "reason": "passes base criteria and split-half replication",
+      "rank": 3
+    },
+    {
+      "column": "friend_circle",
+      "domain": "social",
+      "measure": "Cramer's V",
+      "effect": 0.10349202938220961,
+      "ci_low": 0.07388228777992649,
+      "ci_high": 0.13709715794607202,
+      "p_value": 0.001996007984031936,
+      "direction": "highest=No (34.3%); lowest=Yes (24.0%)",
+      "n": 4464,
+      "leakage": false,
+      "replicated": true,
+      "half_0": 0.10410121600905964,
+      "half_1": 0.10317523485546735,
+      "rank_agreement": 0.9999999999999999,
+      "q_value": 0.003421727972626176,
+      "base_validated": true,
+      "validated": true,
+      "reason": "passes base criteria and split-half replication",
+      "rank": 4
+    },
+    {
+      "column": "CGPA",
+      "domain": "academic",
+      "measure": "point-biserial r",
+      "effect": -0.09626644067947993,
+      "ci_low": -0.12866976393361637,
+      "ci_high": -0.0655873392462815,
+      "p_value": 0.001996007984031936,
+      "direction": "mean(Yes)=3.35; mean(No)=3.44",
+      "n": 4464,
+      "leakage": false,
+      "replicated": true,
+      "half_0": -0.11605423808376306,
+      "half_1": -0.07850684893795012,
+      "rank_agreement": null,
+      "q_value": 0.003421727972626176,
+      "base_validated": true,
+      "validated": true,
+      "reason": "passes base criteria and split-half replication",
+      "rank": 5
+    },
+    {
+      "column": "Family_background",
+      "domain": "socioeconomic",
+      "measure": "Cramer's V",
+      "effect": 0.09266294402613039,
+      "ci_low": 0.06622576803320643,
+      "ci_high": 0.12035607499385131,
+      "p_value": 0.001996007984031936,
+      "direction": "highest=Lower Middle class (30.6%); lowest=Rich class (17.6%)",
+      "n": 4464,
+      "leakage": false,
+      "replicated": true,
+      "half_0": 0.09193537706614845,
+      "half_1": 0.0985919966107207,
+      "rank_agreement": 1.0,
+      "q_value": 0.003421727972626176,
+      "base_validated": true,
+      "validated": true,
+      "reason": "passes base criteria and split-half replication",
+      "rank": 6
+    },
+    {
+      "column": "Home_division",
+      "domain": "demographic",
+      "measure": "Cramer's V",
+      "effect": 0.0897031982755223,
+      "ci_low": 0.06869275744545522,
+      "ci_high": 0.12315546841229735,
+      "p_value": 0.001996007984031936,
+      "direction": "highest=Rangpur (32.0%); lowest=Dhaka (22.4%)",
+      "n": 4464,
+      "leakage": false,
+      "replicated": true,
+      "half_0": 0.0890328876855561,
+      "half_1": 0.09941440636977857,
+      "rank_agreement": 0.4523809523809524,
+      "q_value": 0.003421727972626176,
+      "base_validated": true,
+      "validated": true,
+      "reason": "passes base criteria and split-half replication",
+      "rank": 7
+    },
+    {
+      "column": "Living_style",
+      "domain": "social",
+      "measure": "Cramer's V",
+      "effect": 0.03564861725899527,
+      "ci_low": 0.004828604894214256,
+      "ci_high": 0.06397789733744859,
+      "p_value": 0.02594810379241517,
+      "direction": "highest=Bachelor (28.3%); lowest=Family (25.2%)",
+      "n": 4464,
+      "leakage": false,
+      "replicated": false,
+      "half_0": 0.014195485045908424,
+      "half_1": 0.055544491038172446,
+      "rank_agreement": 0.9999999999999999,
+      "q_value": 0.034597471723220224,
+      "base_validated": true,
+      "validated": false,
+      "reason": "split-half replication failed",
+      "rank": 8
+    },
+    {
+      "column": "Age",
+      "domain": "demographic",
+      "measure": "point-biserial r",
+      "effect": -0.033871350963987946,
+      "ci_low": -0.06260324352278264,
+      "ci_high": -0.004221964656437148,
+      "p_value": 0.021956087824351298,
+      "direction": "mean(Yes)=22.51; mean(No)=22.66",
+      "n": 4464,
+      "leakage": false,
+      "replicated": false,
+      "half_0": -0.01864241812333918,
+      "half_1": -0.04832472353436856,
+      "rank_agreement": null,
+      "q_value": 0.03293413173652695,
+      "base_validated": true,
+      "validated": false,
+      "reason": "split-half replication failed",
+      "rank": 9
+    },
+    {
+      "column": "Cost_without_study",
+      "domain": "socioeconomic",
+      "measure": "point-biserial r",
+      "effect": 0.018222336277464838,
+      "ci_low": -0.01045911143090297,
+      "ci_high": 0.04853348970286702,
+      "p_value": 0.21956087824351297,
+      "direction": "mean(Yes)=11442.40; mean(No)=11169.58",
+      "n": 4464,
+      "leakage": false,
+      "replicated": false,
+      "half_0": 0.012873480389487027,
+      "half_1": 0.022838749617691095,
+      "rank_agreement": null,
+      "q_value": 0.24605334784975505,
+      "base_validated": false,
+      "validated": false,
+      "reason": "split-half replication failed",
+      "rank": 10
+    },
+    {
+      "column": "Current_semester",
+      "domain": "academic",
+      "measure": "point-biserial r",
+      "effect": -0.01780097926661193,
+      "ci_low": -0.048420225935918805,
+      "ci_high": 0.011077935384561111,
+      "p_value": 0.22554890219560877,
+      "direction": "mean(Yes)=5.33; mean(No)=5.43",
+      "n": 4464,
+      "leakage": false,
+      "replicated": false,
+      "half_0": -0.012362947389086216,
+      "half_1": -0.023008642268509103,
+      "rank_agreement": null,
+      "q_value": 0.24605334784975505,
+      "base_validated": false,
+      "validated": false,
+      "reason": "split-half replication failed",
+      "rank": 11
+    },
+    {
+      "column": "Gender",
+      "domain": "demographic",
+      "measure": "Cramer's V",
+      "effect": 0.0074953835523763074,
+      "ci_low": 0.00074438781215153,
+      "ci_high": 0.036589193513968304,
+      "p_value": 0.6107784431137725,
+      "direction": "highest=Male (27.3%); lowest=Female (26.6%)",
+      "n": 4464,
+      "leakage": false,
+      "replicated": false,
+      "half_0": 0.001093078805824691,
+      "half_1": 0.01387525290780402,
+      "rank_agreement": 0.9999999999999999,
+      "q_value": 0.6107784431137725,
+      "base_validated": false,
+      "validated": false,
+      "reason": "split-half replication failed",
+      "rank": 12
+    }
+  ],
+  "validated_predictors": [
+    "Relationship_status",
+    "Marital_status",
+    "friend_circle",
+    "CGPA",
+    "Family_background",
+    "Home_division"
+  ],
+  "band_tables": {
+    "Relationship_status": [
+      {
+        "band": "Complicated",
+        "n": 204,
+        "positive": 27,
+        "rate": 13.23529411764706,
+        "low": 9.257938112132905,
+        "high": 18.571667756152614
+      },
+      {
+        "band": "In a Relationship",
+        "n": 1457,
+        "positive": 167,
+        "rate": 11.461908030199039,
+        "low": 9.926529438273471,
+        "high": 13.199967744619068
+      },
+      {
+        "band": "Single",
+        "n": 2803,
+        "positive": 1007,
+        "rate": 35.925793792365326,
+        "low": 34.17001018405263,
+        "high": 37.72010147435569
+      }
+    ],
+    "Marital_status": [
+      {
+        "band": "Married",
+        "n": 725,
+        "positive": 87,
+        "rate": 12.0,
+        "low": 9.832604643770141,
+        "high": 14.567963774559335
+      },
+      {
+        "band": "Separated",
+        "n": 120,
+        "positive": 24,
+        "rate": 20.0,
+        "low": 13.824476478840255,
+        "high": 28.03667350628196
+      },
+      {
+        "band": "Unmarried",
+        "n": 3619,
+        "positive": 1090,
+        "rate": 30.118817352859907,
+        "low": 28.645846146880572,
+        "high": 31.633950351075402
+      }
+    ],
+    "friend_circle": [
+      {
+        "band": "No",
+        "n": 1249,
+        "positive": 428,
+        "rate": 34.267413931144915,
+        "low": 31.687175976360493,
+        "high": 36.94413030480832
+      },
+      {
+        "band": "Yes",
+        "n": 3215,
+        "positive": 773,
+        "rate": 24.043545878693624,
+        "low": 22.597880167006153,
+        "high": 25.55116596179941
+      }
+    ],
+    "CGPA": [
+      {
+        "band": "(2.249, 3.15]",
+        "n": 1124,
+        "positive": 372,
+        "rate": 33.096085409252666,
+        "low": 30.406819322896933,
+        "high": 35.900501885410144
+      },
+      {
+        "band": "(3.15, 3.49]",
+        "n": 1137,
+        "positive": 324,
+        "rate": 28.49604221635884,
+        "low": 25.9481047272309,
+        "high": 31.188796617020113
+      },
+      {
+        "band": "(3.49, 3.7]",
+        "n": 1089,
+        "positive": 253,
+        "rate": 23.232323232323232,
+        "low": 20.82081617924133,
+        "high": 25.832012985098174
+      },
+      {
+        "band": "(3.7, 4.0]",
+        "n": 1114,
+        "positive": 252,
+        "rate": 22.621184919210055,
+        "low": 20.260868252211118,
+        "high": 25.169676018034437
+      }
+    ],
+    "Family_background": [
+      {
+        "band": "Lower Middle class",
+        "n": 1151,
+        "positive": 352,
+        "rate": 30.582102519548222,
+        "low": 27.988513064680138,
+        "high": 33.304875167461326
+      },
+      {
+        "band": "Middle class",
+        "n": 2642,
+        "positive": 731,
+        "rate": 27.668433005299015,
+        "low": 25.995947882286107,
+        "high": 29.405763884451773
+      },
+      {
+        "band": "Rich class",
+        "n": 671,
+        "positive": 118,
+        "rate": 17.58569299552906,
+        "low": 14.891997459325243,
+        "high": 20.648418098400615
+      }
+    ],
+    "Home_division": [
+      {
+        "band": "Barisal",
+        "n": 355,
+        "positive": 98,
+        "rate": 27.605633802816904,
+        "low": 23.213774153713892,
+        "high": 32.47696444640725
+      },
+      {
+        "band": "Chittagong",
+        "n": 400,
+        "positive": 122,
+        "rate": 30.5,
+        "low": 26.191260956001887,
+        "high": 35.17971852303568
+      },
+      {
+        "band": "Dhaka",
+        "n": 1527,
+        "positive": 342,
+        "rate": 22.39685658153242,
+        "low": 20.376562935705167,
+        "high": 24.555683630871545
+      },
+      {
+        "band": "Khulna",
+        "n": 548,
+        "positive": 170,
+        "rate": 31.02189781021898,
+        "low": 27.292249906142914,
+        "high": 35.015765072560605
+      },
+      {
+        "band": "Mymensingh",
+        "n": 338,
+        "positive": 94,
+        "rate": 27.810650887573964,
+        "low": 23.3036361941647,
+        "high": 32.81637320508156
+      },
+      {
+        "band": "Rajshahi",
+        "n": 488,
+        "positive": 154,
+        "rate": 31.557377049180328,
+        "low": 27.591662919282555,
+        "high": 35.81117822558709
+      },
+      {
+        "band": "Rangpur",
+        "n": 363,
+        "positive": 116,
+        "rate": 31.955922865013775,
+        "low": 27.36936316574092,
+        "high": 36.920387392679324
+      },
+      {
+        "band": "Sylhet",
+        "n": 445,
+        "positive": 105,
+        "rate": 23.595505617977526,
+        "low": 19.88695787675879,
+        "high": 27.756024877675394
+      }
+    ]
+  },
+  "comparison_with_original": {
+    "original_validated": [
+      "Relationship_status",
+      "Marital_status",
+      "friend_circle",
+      "CGPA",
+      "Family_background"
+    ],
+    "new_validated": [
+      "Relationship_status",
+      "Marital_status",
+      "friend_circle",
+      "CGPA",
+      "Family_background",
+      "Home_division"
+    ],
+    "new_predictors": [
+      {
+        "predictor": "Home_division",
+        "domain": "demographic",
+        "effect": 0.0897031982755223,
+        "q_value": 0.003421727972626176,
+        "new_rank": 6
+      }
+    ],
+    "failed_validation": [],
+    "ranking_changes": [
+      {
+        "predictor": "Relationship_status",
+        "original_rank": 1,
+        "new_rank": 1,
+        "original_effect": null,
+        "new_effect": 0.26439736746275455,
+        "status": "validated"
+      },
+      {
+        "predictor": "Marital_status",
+        "original_rank": 2,
+        "new_rank": 2,
+        "original_effect": null,
+        "new_effect": 0.15250139683968125,
+        "status": "validated"
+      },
+      {
+        "predictor": "friend_circle",
+        "original_rank": 3,
+        "new_rank": 3,
+        "original_effect": null,
+        "new_effect": 0.10349202938220961,
+        "status": "validated"
+      },
+      {
+        "predictor": "CGPA",
+        "original_rank": 4,
+        "new_rank": 4,
+        "original_effect": null,
+        "new_effect": -0.09626644067947993,
+        "status": "validated"
+      },
+      {
+        "predictor": "Family_background",
+        "original_rank": 5,
+        "new_rank": 5,
+        "original_effect": null,
+        "new_effect": 0.09266294402613039,
+        "status": "validated"
+      }
+    ],
+    "scope_assessment": "The original depression EDA screened five pre-selected variables; this full screen evaluated all non-target columns with the stress workflow.",
+    "band_tables": {
+      "Relationship_status": [
+        {
+          "band": "Complicated",
+          "n": 204,
+          "positive": 27,
+          "rate": 13.23529411764706,
+          "low": 9.257938112132905,
+          "high": 18.571667756152614
+        },
+        {
+          "band": "In a Relationship",
+          "n": 1457,
+          "positive": 167,
+          "rate": 11.461908030199039,
+          "low": 9.926529438273471,
+          "high": 13.199967744619068
+        },
+        {
+          "band": "Single",
+          "n": 2803,
+          "positive": 1007,
+          "rate": 35.925793792365326,
+          "low": 34.17001018405263,
+          "high": 37.72010147435569
+        }
+      ],
+      "Marital_status": [
+        {
+          "band": "Married",
+          "n": 725,
+          "positive": 87,
+          "rate": 12.0,
+          "low": 9.832604643770141,
+          "high": 14.567963774559335
+        },
+        {
+          "band": "Separated",
+          "n": 120,
+          "positive": 24,
+          "rate": 20.0,
+          "low": 13.824476478840255,
+          "high": 28.03667350628196
+        },
+        {
+          "band": "Unmarried",
+          "n": 3619,
+          "positive": 1090,
+          "rate": 30.118817352859907,
+          "low": 28.645846146880572,
+          "high": 31.633950351075402
+        }
+      ],
+      "friend_circle": [
+        {
+          "band": "No",
+          "n": 1249,
+          "positive": 428,
+          "rate": 34.267413931144915,
+          "low": 31.687175976360493,
+          "high": 36.94413030480832
+        },
+        {
+          "band": "Yes",
+          "n": 3215,
+          "positive": 773,
+          "rate": 24.043545878693624,
+          "low": 22.597880167006153,
+          "high": 25.55116596179941
+        }
+      ],
+      "CGPA": [
+        {
+          "band": "(2.249, 3.15]",
+          "n": 1124,
+          "positive": 372,
+          "rate": 33.096085409252666,
+          "low": 30.406819322896933,
+          "high": 35.900501885410144
+        },
+        {
+          "band": "(3.15, 3.49]",
+          "n": 1137,
+          "positive": 324,
+          "rate": 28.49604221635884,
+          "low": 25.9481047272309,
+          "high": 31.188796617020113
+        },
+        {
+          "band": "(3.49, 3.7]",
+          "n": 1089,
+          "positive": 253,
+          "rate": 23.232323232323232,
+          "low": 20.82081617924133,
+          "high": 25.832012985098174
+        },
+        {
+          "band": "(3.7, 4.0]",
+          "n": 1114,
+          "positive": 252,
+          "rate": 22.621184919210055,
+          "low": 20.260868252211118,
+          "high": 25.169676018034437
+        }
+      ],
+      "Family_background": [
+        {
+          "band": "Lower Middle class",
+          "n": 1151,
+          "positive": 352,
+          "rate": 30.582102519548222,
+          "low": 27.988513064680138,
+          "high": 33.304875167461326
+        },
+        {
+          "band": "Middle class",
+          "n": 2642,
+          "positive": 731,
+          "rate": 27.668433005299015,
+          "low": 25.995947882286107,
+          "high": 29.405763884451773
+        },
+        {
+          "band": "Rich class",
+          "n": 671,
+          "positive": 118,
+          "rate": 17.58569299552906,
+          "low": 14.891997459325243,
+          "high": 20.648418098400615
+        }
+      ],
+      "Home_division": [
+        {
+          "band": "Barisal",
+          "n": 355,
+          "positive": 98,
+          "rate": 27.605633802816904,
+          "low": 23.213774153713892,
+          "high": 32.47696444640725
+        },
+        {
+          "band": "Chittagong",
+          "n": 400,
+          "positive": 122,
+          "rate": 30.5,
+          "low": 26.191260956001887,
+          "high": 35.17971852303568
+        },
+        {
+          "band": "Dhaka",
+          "n": 1527,
+          "positive": 342,
+          "rate": 22.39685658153242,
+          "low": 20.376562935705167,
+          "high": 24.555683630871545
+        },
+        {
+          "band": "Khulna",
+          "n": 548,
+          "positive": 170,
+          "rate": 31.02189781021898,
+          "low": 27.292249906142914,
+          "high": 35.015765072560605
+        },
+        {
+          "band": "Mymensingh",
+          "n": 338,
+          "positive": 94,
+          "rate": 27.810650887573964,
+          "low": 23.3036361941647,
+          "high": 32.81637320508156
+        },
+        {
+          "band": "Rajshahi",
+          "n": 488,
+          "positive": 154,
+          "rate": 31.557377049180328,
+          "low": 27.591662919282555,
+          "high": 35.81117822558709
+        },
+        {
+          "band": "Rangpur",
+          "n": 363,
+          "positive": 116,
+          "rate": 31.955922865013775,
+          "low": 27.36936316574092,
+          "high": 36.920387392679324
+        },
+        {
+          "band": "Sylhet",
+          "n": 445,
+          "positive": 105,
+          "rate": 23.595505617977526,
+          "low": 19.88695787675879,
+          "high": 27.756024877675394
+        }
+      ]
+    }
+  },
+  "verification": {
+    "checks": {
+      "row_count": true,
+      "column_count": true,
+      "header": true,
+      "missing": true,
+      "target_counts": true
+    },
+    "csv_rows": 4464,
+    "csv_columns": 13,
+    "target_counts": {
+      "Yes": 1201,
+      "No": 3263
+    }
+  },
+  "figures": [
+    "depression_full_target_prevalence.png",
+    "depression_full_effect_ranking.png",
+    "depression_full_top_predictor_bands.png",
+    "depression_full_duplicate_concepts.png",
+    "depression_full_leakage_evidence.png"
+  ]
+}

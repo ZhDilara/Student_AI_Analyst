@@ -1,0 +1,158 @@
+
+==============================================================================
+A. BIVARIATE vs ADJUSTED (both per 1 SD for continuous)
+==============================================================================
+DEPRESSION
+     model                                                  term  OR_bivariate_SD  p_bivariate  OR_adjusted_SD   p_adjusted  sign_change  significance_change direction_bivariate direction_adjusted
+depression                                        Gender[T.Male]         1.034542 6.165257e-01        0.590789 6.681872e-10         True                 True      higher->higher      higher->lower
+depression Family_background: Lower Middle class vs Middle class         1.151700 6.787160e-02        1.368180 1.835197e-03        False                 True      higher->higher     higher->higher
+depression         Family_background: Rich class vs Middle class         0.557828 1.221699e-07        0.360055 3.998702e-12        False                False       higher->lower      higher->lower
+depression            Relationship_status: Complicated vs Single         0.272062 6.050104e-10        0.236700 3.925729e-11        False                False       higher->lower      higher->lower
+depression      Relationship_status: In a Relationship vs Single         0.230889 3.711005e-58        0.216949 2.571781e-51        False                False       higher->lower      higher->lower
+depression                  Marital_status: Married vs Unmarried         0.316389 8.121892e-22        0.495180 1.169021e-07        False                False       higher->lower      higher->lower
+depression                Marital_status: Separated vs Unmarried         0.580046 1.842289e-02        0.689068 1.410196e-01        False                 True       higher->lower      higher->lower
+depression                      Living_style: Bachelor vs Family         1.176185 1.727982e-02        0.969743 7.202756e-01         True                 True      higher->higher      higher->lower
+depression                                  friend_circle[T.Yes]         0.607202 5.969116e-12        0.679020 1.361466e-06        False                False       higher->lower      higher->lower
+depression                       Home_division: Barisal vs Dhaka         1.321251 3.712826e-02        1.338273 4.286847e-02        False                False      higher->higher     higher->higher
+depression                    Home_division: Chittagong vs Dhaka         1.520573 7.808091e-04        1.592339 6.333549e-04        False                False      higher->higher     higher->higher
+depression                        Home_division: Khulna vs Dhaka         1.558294 6.322818e-05        1.685601 1.754891e-05        False                False      higher->higher     higher->higher
+depression                    Home_division: Mymensingh vs Dhaka         1.334843 3.374190e-02        1.340165 4.535951e-02        False                False      higher->higher     higher->higher
+depression                      Home_division: Rajshahi vs Dhaka         1.597594 4.716816e-05        1.746887 1.037161e-05        False                False      higher->higher     higher->higher
+depression                       Home_division: Rangpur vs Dhaka         1.627246 1.460632e-04        1.623802 5.028611e-04        False                False      higher->higher     higher->higher
+depression                        Home_division: Sylhet vs Dhaka         1.070046 5.951561e-01        1.189283 2.101719e-01        False                False      higher->higher     higher->higher
+depression                                                   Age         0.926193 2.371209e-02        1.011246 7.845530e-01         True                 True       higher->lower     higher->higher
+depression                                      Current_semester         0.960531 2.343757e-01        1.023375 5.532235e-01         True                False       higher->lower     higher->higher
+depression                                                  CGPA         0.808393 1.547528e-10        0.794793 2.215791e-10        False                False       higher->lower      higher->lower
+depression                                    Cost_without_study         1.041623 2.235097e-01        1.473642 1.187629e-12        False                 True      higher->higher     higher->higher
+
+STRESS
+ model                                        term  OR_bivariate_SD   p_bivariate  OR_adjusted_SD    p_adjusted  sign_change  significance_change direction_bivariate direction_adjusted
+stress                      gender_encoded: 1 vs 0         1.004965  6.997502e-01        1.008399  5.264660e-01        False                False      higher->higher     higher->higher
+stress                      gender_encoded: 2 vs 0         1.040395  3.819706e-01        1.038354  4.194626e-01        False                False      higher->higher     higher->higher
+stress socioeconomic_deprivation_index: 5.0 vs 2.0         1.347941  9.951999e-75        1.275817  7.504809e-46        False                False      higher->higher     higher->higher
+stress socioeconomic_deprivation_index: 8.5 vs 2.0         1.881524 2.109720e-307        1.683630 1.040094e-169        False                False      higher->higher     higher->higher
+stress        longest_inactivity_gap_days: 14 vs 4         1.069831  1.110408e-07        0.984408  4.950335e-01         True                 True      higher->higher      higher->lower
+stress                                         age         1.008081  2.050291e-01        0.998634  8.345862e-01         True                False      higher->higher      higher->lower
+stress                       international_student         1.018290  2.720897e-01        1.018412  2.822746e-01        False                False      higher->higher     higher->higher
+stress                            first_generation         1.402632 2.931368e-151        1.386432 1.125909e-131        False                False      higher->higher     higher->higher
+stress                          scholarship_holder         1.136975  2.868177e-23        1.026922  5.490150e-02        False                 True      higher->higher     higher->higher
+stress                          tuition_up_to_date         0.924346  3.603989e-07        1.078835  3.809950e-06         True                False       higher->lower     higher->higher
+stress                             admission_grade         0.953363  5.716675e-14        1.009981  1.383785e-01         True                 True       higher->lower     higher->higher
+stress                   prior_qualification_grade         0.957859  1.242746e-11        0.993618  3.324664e-01        False                 True       higher->lower      higher->lower
+stress                               gpa_score_avg         0.931939  1.549547e-28        1.282033  9.278145e-56         True                False       higher->lower     higher->higher
+stress                                   pass_rate         0.947922  3.969018e-17        1.027312  2.166321e-02         True                False       higher->lower     higher->higher
+stress                        study_hours_per_week         1.238514 4.873898e-243        1.147810  3.239059e-88        False                False      higher->higher     higher->higher
+stress                                  study_load         1.003252  6.091633e-01        0.998335  8.011321e-01         True                False      higher->higher      higher->lower
+stress                             attendance_rate         0.955727  1.036675e-12        1.025719  3.110119e-02         True                False       higher->lower     higher->higher
+stress                    missed_submissions_count         1.052625  7.892162e-16        0.976012  5.827294e-04         True                False      higher->higher      higher->lower
+stress                         sleep_hours_per_day         0.728519  0.000000e+00        0.748389  0.000000e+00        False                False       higher->lower      higher->lower
+stress                             final_score_pct         0.848696 3.726749e-145        0.711575 3.509701e-125        False                False       higher->lower      higher->lower
+stress                             gpa_score_trend         1.013203  3.889296e-02        1.006950  3.394674e-01        False                 True      higher->higher     higher->higher
+stress                        lms_engagement_score         0.983924  1.071727e-02        1.014573  3.361058e-02         True                False       higher->lower     higher->higher
+
+==============================================================================
+B. FLAGGED CHANGES
+==============================================================================
+depression: sign changes = ['Gender[T.Male]', 'Living_style: Bachelor vs Family', 'Age', 'Current_semester']
+depression: significance changes = ['Gender[T.Male]', 'Family_background: Lower Middle class vs Middle class', 'Marital_status: Separated vs Unmarried', 'Living_style: Bachelor vs Family', 'Age', 'Cost_without_study']
+
+stress: sign changes = ['longest_inactivity_gap_days: 14 vs 4', 'age', 'tuition_up_to_date', 'admission_grade', 'gpa_score_avg', 'pass_rate', 'study_load', 'attendance_rate', 'missed_submissions_count', 'lms_engagement_score']
+stress: significance changes = ['longest_inactivity_gap_days: 14 vs 4', 'scholarship_holder', 'admission_grade', 'prior_qualification_grade', 'gpa_score_trend']
+
+
+==============================================================================
+C. DROP-ONE DIAGNOSTICS (why the flips happen)
+==============================================================================
+depression: correlation of Gender with the strongest adjustment variables
+Relationship_status  Complicated  In a Relationship  Single
+Gender                                                     
+Female                     0.040              0.481   0.479
+Male                       0.053              0.136   0.811
+
+depression: model without Marital_status (gender, CGPA, friend_circle)
+  Gender[T.Male]: OR=0.5877 p=4.43e-10
+  CGPA: OR=0.5489 p=1.34e-10
+  friend_circle[T.Yes]: OR=0.6756 p=8.94e-07
+  Cost_without_study: OR=1.0001 p=4.21e-11
+
+depression: model without Relationship_status
+  Gender[T.Male]: OR=0.8418 p=0.0286
+  CGPA: OR=0.5432 p=1.4e-11
+  friend_circle[T.Yes]: OR=0.6816 p=6.11e-07
+  C(Marital_status, Treatment(reference='Unmarried'))[T.Married]: OR=0.3183 p=1.29e-19
+  Cost_without_study: OR=1.0000 p=2.19e-10
+
+stress: model without final_score_pct (gpa_score_avg untangled)
+  gpa_score_avg: OR=0.99954 p=0.471
+  pass_rate: OR=1.02520 p=0.745
+  attendance_rate: OR=0.99993 p=0.92
+  missed_submissions_count: OR=0.99769 p=0.392
+  tuition_up_to_date: OR=1.02644 p=0.108
+  lms_engagement_score: OR=0.99998 p=0.974
+
+stress: model without gpa_score_avg (final_score_pct alone)
+  final_score_pct: OR=0.99211 p=9.51e-72
+  pass_rate: OR=2.19188 p=3.62e-32
+  attendance_rate: OR=1.00141 p=0.0364
+  missed_submissions_count: OR=0.98880 p=3.51e-05
+
+r(gpa_score_avg, final_score_pct) = +0.8734
+
+==============================================================================
+D. PRACTICAL IMPORTANCE: AVERAGE MARGINAL EFFECTS
+==============================================================================
+DEPRESSION (risk difference in percentage points, per +1 SD or vs reference level)
+                                         term       OR  risk_diff_pp            p  trivial
+Relationship_status: In a Relationship vs ref 0.216949    -23.999285 2.571781e-51    False
+          Cost_without_study (per +1 SD=6639) 1.473642      7.086059 1.187629e-12    False
+         Family_background: Rich class vs ref 0.360055    -14.393428 3.998702e-12    False
+      Relationship_status: Complicated vs ref 0.236700    -23.114896 3.925729e-11    False
+                      CGPA (per +1 SD=0.3856) 0.794793     -3.792018 2.215791e-10    False
+                          Gender: Male vs ref 0.590789     -9.027659 6.681872e-10    False
+               Marital_status: Married vs ref 0.495180    -10.995568 1.169021e-07    False
+                    friend_circle: Yes vs ref 0.679020     -6.886927 1.361466e-06    False
+               Home_division: Rajshahi vs ref 1.746887      9.632194 1.037161e-05    False
+                 Home_division: Khulna vs ref 1.685601      8.962694 1.754891e-05    False
+                Home_division: Rangpur vs ref 1.623802      8.269273 5.028611e-04    False
+             Home_division: Chittagong vs ref 1.592339      7.908905 6.333549e-04    False
+ Family_background: Lower Middle class vs ref 1.368180      5.748200 1.835197e-03    False
+                Home_division: Barisal vs ref 1.338273      4.799600 4.286847e-02    False
+             Home_division: Mymensingh vs ref 1.340165      4.824173 4.535951e-02    False
+             Marital_status: Separated vs ref 0.689068     -6.253124 1.410196e-01    False
+                 Home_division: Sylhet vs ref 1.189283      2.789880 2.101719e-01    False
+           Current_semester (per +1 SD=2.578) 1.023375      0.399515 5.532235e-01     True
+                Living_style: Bachelor vs ref 0.969743     -0.529688 7.202756e-01     True
+                        Age (per +1 SD=2.023) 1.011246      0.192969 7.845530e-01     True
+
+STRESS (same)
+                                       term       OR  risk_diff_pp             p  trivial
+      sleep_hours_per_day (per +1 SD=1.204) 0.748389     -6.812457  0.000000e+00    False
+socioeconomic_deprivation_index: 8.5 vs ref 1.683630     12.423388 1.040094e-169    False
+                  first_generation (0 vs 1) 1.386432      7.667467 1.125909e-131    False
+          final_score_pct (per +1 SD=23.59) 0.711575     -7.980223 3.509701e-125    False
+     study_hours_per_week (per +1 SD=5.117) 1.147810      3.255169  3.239059e-88    False
+            gpa_score_avg (per +1 SD=18.02) 1.282033      5.848835  9.278145e-56    False
+socioeconomic_deprivation_index: 5.0 vs ref 1.275817      5.800435  7.504809e-46    False
+                tuition_up_to_date (0 vs 1) 1.078835      1.793473  3.809950e-06     True
+ missed_submissions_count (per +1 SD=2.587) 0.976012     -0.574067  5.827294e-04     True
+               pass_rate (per +1 SD=0.1525) 1.027312      0.637087  2.166321e-02     True
+          attendance_rate (per +1 SD=17.42) 1.025719      0.600393  3.110119e-02     True
+     lms_engagement_score (per +1 SD=13.78) 1.014573      0.342078  3.361058e-02     True
+                scholarship_holder (0 vs 1) 1.026922      0.628123  5.490150e-02     True
+          admission_grade (per +1 SD=14.13) 1.009981      0.234820  1.383785e-01     True
+             international_student (0 vs 1) 1.018412      0.431377  2.822746e-01     True
+prior_qualification_grade (per +1 SD=12.56) 0.993618     -0.151384  3.324664e-01     True
+           gpa_score_trend (per +1 SD=11.1) 1.006950      0.163768  3.394674e-01     True
+                   gender_encoded: 2 vs ref 1.038354      0.889845  4.194626e-01     True
+     longest_inactivity_gap_days: 14 vs ref 0.984408     -0.371510  4.950335e-01     True
+                   gender_encoded: 1 vs ref 1.008399      0.197773  5.264660e-01     True
+               study_load (per +1 SD=3.823) 0.998335     -0.039411  8.011321e-01     True
+                      age (per +1 SD=3.398) 0.998634     -0.032330  8.345862e-01     True
+
+Primary construct measurements (pre-registered):
+  depression CGPA: OR=0.7948  risk_diff=-3.79 pp  p=2.22e-10  trivial=False
+  stress gpa_score_avg: OR=1.2820  risk_diff=+5.85 pp  p=9.28e-56  trivial=False
+
+secondary declared increments:
+  CGPA +0.5 points (not SD): -4.85 pp
+  gpa_score_avg +10 points (not SD): +3.26 pp

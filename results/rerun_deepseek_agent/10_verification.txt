@@ -1,0 +1,76 @@
+
+==============================================================================
+1. ROW / EVENT COUNTS (raw -> clean)
+==============================================================================
+[PASS] depression rows: recomputed=4464.000000 reported=4464.000000
+[PASS] depression events: recomputed=1201.000000 reported=1201.000000
+[PASS] stress rows: recomputed=99181.000000 reported=99181.000000
+[PASS] stress main events: recomputed=49640.000000 reported=49640.000000
+[PASS] stress class counts sum: recomputed=99181.000000 reported=99181.000000
+
+==============================================================================
+2. STRESS BINNING RULE (recomputed from raw)
+==============================================================================
+[PASS] rows where recomputed bins != stress_level_3class: recomputed=0.000000 reported=0.000000
+
+==============================================================================
+3. PERFECT SEPARATION: Health_condition
+==============================================================================
+[PASS] Critical positives: recomputed=634.000000 reported=634.000000
+[PASS] Critical negatives: recomputed=0.000000 reported=0.000000
+[PASS] Good positives: recomputed=0.000000 reported=0.000000
+[PASS] Good negatives: recomputed=1162.000000 reported=1162.000000
+
+==============================================================================
+4. DERIVED SCORES
+==============================================================================
+[PASS] corr(anxiety_score, stress_level_scale): recomputed=1.000000 reported=1.000000
+[PASS] depression_score / stress_level_scale slope: recomputed=0.900000 reported=0.900000
+[PASS] burnout_score / stress_level_scale slope: recomputed=0.950000 reported=0.950000
+
+==============================================================================
+5. 2x2 ODDS RATIO: relationship status vs single
+==============================================================================
+[PASS] 2x2 OR InRelationship vs Single: recomputed=0.230889 reported=0.230889
+
+==============================================================================
+6. UNIVARIATE OR PER SD: CGPA (GLM Binomial, second fitter)
+==============================================================================
+[PASS] CGPA OR/SD (GLM): recomputed=0.808393 reported=0.808200
+
+==============================================================================
+7. ADJUSTED CGPA OR (GLM vs Logit)
+==============================================================================
+[PASS] adjusted CGPA OR logit: recomputed=0.551184 reported=0.551184
+[PASS] adjusted CGPA OR glm  : recomputed=0.551184 reported=0.551184
+
+==============================================================================
+8. ADJUSTED gpa_score_avg OR (GLM vs Logit, stress)
+==============================================================================
+[PASS] adjusted gpa OR logit: recomputed=1.013885 reported=1.013885
+[PASS] adjusted gpa OR glm  : recomputed=1.013885 reported=1.013885
+
+==============================================================================
+9. AVERAGE MARGINAL EFFECT, CGPA (recomputed from model matrix)
+==============================================================================
+[PASS] CGPA AME pp: recomputed=-3.792018 reported=-3.792018
+
+==============================================================================
+10. VIF MAXIMUM AFTER DROPS
+==============================================================================
+stress VIF table max (pre-drop) = 79892.7 (expected >10: collinear pair)
+post-drop VIF is reported in 06_multicollinearity.txt section H (max 5.83)
+
+==============================================================================
+11. REPORTED VERDICT INPUTS (read back from CSVs)
+==============================================================================
+[PASS] depression CGPA OR/SD: recomputed=0.794793 reported=0.794793
+[PASS] stress gpa OR/SD: recomputed=1.282033 reported=1.282033
+depression CGPA risk difference = -3.79 pp ; stress gpa risk difference = +5.85 pp
+directions: depression OR<1 (higher CGPA -> lower odds), stress OR>1 (higher gpa -> higher odds): OPPOSITE.
+
+==============================================================================
+RESULT
+==============================================================================
+All internal consistency checks passed.
+This is a recomputation cross-check, not external validation.

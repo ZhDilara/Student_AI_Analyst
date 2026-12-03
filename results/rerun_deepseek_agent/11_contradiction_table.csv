@@ -1,0 +1,9 @@
+Relationship_status,Marital_status,n,classification
+Single,Married,201,LOGICALLY IMPOSSIBLE
+Single,Separated,40,plausible
+Complicated,Married,23,plausible
+In a Relationship,Married,501,plausible
+Complicated,Separated,30,plausible
+In a Relationship,Separated,50,plausible
+any,Unmarried,3619,consistent
+any,Married,247,AMBIGUOUS: Married + Living_style=Bachelor

@@ -1,0 +1,463 @@
+{
+  "source_file": "data/raw/student_depression_dataset.csv",
+  "sha256": "563cf3a1890312822244bd4a6f12c2d78318cb7036e063b3d0c97a358c690556",
+  "rows": 4464,
+  "target": "Depression",
+  "positive_label": "Yes",
+  "positive_count": 1201,
+  "excluded_columns": [
+    "Health_condition"
+  ],
+  "predictors": [
+    "Relationship_status",
+    "Marital_status",
+    "friend_circle",
+    "CGPA",
+    "Family_background"
+  ],
+  "associations": [
+    {
+      "column": "Relationship_status",
+      "domain": "social",
+      "measure": "Cramer's V",
+      "effect": 0.26439736746275455,
+      "ci_low": 0.23979384099747372,
+      "ci_high": 0.2890252780419427,
+      "p_value": 0.0004997501249375312,
+      "direction": "",
+      "trend_rho": null,
+      "trend_ci_low": NaN,
+      "trend_ci_high": NaN,
+      "trend_p_value": NaN,
+      "n": 4464,
+      "excluded": false,
+      "q_value": 0.0004997501249375312,
+      "ci_excludes_zero": true,
+      "validated": true,
+      "validation_reason": "passes all descriptive validation criteria",
+      "rank": 1
+    },
+    {
+      "column": "Marital_status",
+      "domain": "demographic",
+      "measure": "Cramer's V",
+      "effect": 0.15250139683968125,
+      "ci_low": 0.12867704663963997,
+      "ci_high": 0.17646400772889878,
+      "p_value": 0.0004997501249375312,
+      "direction": "",
+      "trend_rho": null,
+      "trend_ci_low": NaN,
+      "trend_ci_high": NaN,
+      "trend_p_value": NaN,
+      "n": 4464,
+      "excluded": false,
+      "q_value": 0.0004997501249375312,
+      "ci_excludes_zero": true,
+      "validated": true,
+      "validation_reason": "passes all descriptive validation criteria",
+      "rank": 2
+    },
+    {
+      "column": "friend_circle",
+      "domain": "social",
+      "measure": "Cramer's V",
+      "effect": 0.10349202938220961,
+      "ci_low": 0.07356115565351767,
+      "ci_high": 0.13453425424071547,
+      "p_value": 0.0004997501249375312,
+      "direction": "",
+      "trend_rho": null,
+      "trend_ci_low": NaN,
+      "trend_ci_high": NaN,
+      "trend_p_value": NaN,
+      "n": 4464,
+      "excluded": false,
+      "q_value": 0.0004997501249375312,
+      "ci_excludes_zero": true,
+      "validated": true,
+      "validation_reason": "passes all descriptive validation criteria",
+      "rank": 3
+    },
+    {
+      "column": "CGPA",
+      "domain": "academic",
+      "measure": "point-biserial r",
+      "effect": -0.09626644067947993,
+      "ci_low": -0.1261830713594646,
+      "ci_high": -0.06638178401621998,
+      "p_value": 0.0004997501249375312,
+      "direction": "mean(Yes)=3.35; mean(No)=3.44; difference=-0.08",
+      "trend_rho": -0.09262616999535968,
+      "trend_ci_low": -0.12133158956848289,
+      "trend_ci_high": -0.06320015004515357,
+      "trend_p_value": 0.0004997501249375312,
+      "n": 4464,
+      "excluded": false,
+      "q_value": 0.0004997501249375312,
+      "ci_excludes_zero": true,
+      "validated": true,
+      "validation_reason": "passes all descriptive validation criteria",
+      "rank": 4
+    },
+    {
+      "column": "Family_background",
+      "domain": "socioeconomic",
+      "measure": "Cramer's V",
+      "effect": 0.09266294402613039,
+      "ci_low": 0.06660314069111833,
+      "ci_high": 0.11898301123469587,
+      "p_value": 0.0004997501249375312,
+      "direction": "",
+      "trend_rho": null,
+      "trend_ci_low": NaN,
+      "trend_ci_high": NaN,
+      "trend_p_value": NaN,
+      "n": 4464,
+      "excluded": false,
+      "q_value": 0.0004997501249375312,
+      "ci_excludes_zero": true,
+      "validated": true,
+      "validation_reason": "passes all descriptive validation criteria",
+      "rank": 5
+    }
+  ],
+  "categorical_summaries": {
+    "Relationship_status": {
+      "rows": [
+        {
+          "category": "Single",
+          "n": 2803,
+          "share_of_sample_pct": 62.79121863799283,
+          "positive": 1007,
+          "negative": 1796,
+          "positive_prevalence_pct": 35.925793792365326,
+          "ci_low_pct": 34.17001018405263,
+          "ci_high_pct": 37.72010147435569,
+          "share_of_positive_cases_pct": 83.84679433805162,
+          "risk_ratio_vs_reference": 3.1343641649985794,
+          "risk_ratio_low": 2.694991330819957,
+          "risk_ratio_high": 3.645369321406386,
+          "risk_difference_vs_reference_pp": 24.463885762166285
+        },
+        {
+          "category": "In a Relationship",
+          "n": 1457,
+          "share_of_sample_pct": 32.63888888888889,
+          "positive": 167,
+          "negative": 1290,
+          "positive_prevalence_pct": 11.461908030199039,
+          "ci_low_pct": 9.926529438273471,
+          "ci_high_pct": 13.199967744619068,
+          "share_of_positive_cases_pct": 13.905079100749376,
+          "risk_ratio_vs_reference": 1.0,
+          "risk_ratio_low": 1.0,
+          "risk_ratio_high": 1.0,
+          "risk_difference_vs_reference_pp": 0.0
+        },
+        {
+          "category": "Complicated",
+          "n": 204,
+          "share_of_sample_pct": 4.56989247311828,
+          "positive": 27,
+          "negative": 177,
+          "positive_prevalence_pct": 13.23529411764706,
+          "ci_low_pct": 9.257938112132905,
+          "ci_high_pct": 18.571667756152614,
+          "share_of_positive_cases_pct": 2.2481265611990007,
+          "risk_ratio_vs_reference": 1.154719971821064,
+          "risk_ratio_low": 0.7902804853086269,
+          "risk_ratio_high": 1.687221484156624,
+          "risk_difference_vs_reference_pp": 1.77338608744802
+        }
+      ],
+      "reference": "In a Relationship",
+      "reference_prevalence_pct": 11.461908030199039
+    },
+    "Marital_status": {
+      "rows": [
+        {
+          "category": "Unmarried",
+          "n": 3619,
+          "share_of_sample_pct": 81.07078853046595,
+          "positive": 1090,
+          "negative": 2529,
+          "positive_prevalence_pct": 30.118817352859907,
+          "ci_low_pct": 28.645846146880572,
+          "ci_high_pct": 31.633950351075402,
+          "share_of_positive_cases_pct": 90.75770191507078,
+          "risk_ratio_vs_reference": 2.509901446071659,
+          "risk_ratio_low": 2.0482235999992655,
+          "risk_ratio_high": 3.075643337472951,
+          "risk_difference_vs_reference_pp": 18.118817352859907
+        },
+        {
+          "category": "Married",
+          "n": 725,
+          "share_of_sample_pct": 16.241039426523297,
+          "positive": 87,
+          "negative": 638,
+          "positive_prevalence_pct": 12.0,
+          "ci_low_pct": 9.832604643770141,
+          "ci_high_pct": 14.567963774559335,
+          "share_of_positive_cases_pct": 7.243963363863447,
+          "risk_ratio_vs_reference": 1.0,
+          "risk_ratio_low": 1.0,
+          "risk_ratio_high": 1.0,
+          "risk_difference_vs_reference_pp": 0.0
+        },
+        {
+          "category": "Separated",
+          "n": 120,
+          "share_of_sample_pct": 2.6881720430107525,
+          "positive": 24,
+          "negative": 96,
+          "positive_prevalence_pct": 20.0,
+          "ci_low_pct": 13.824476478840255,
+          "ci_high_pct": 28.03667350628196,
+          "share_of_positive_cases_pct": 1.9983347210657785,
+          "risk_ratio_vs_reference": 1.6666666666666667,
+          "risk_ratio_low": 1.107700041112641,
+          "risk_ratio_high": 2.507698541734827,
+          "risk_difference_vs_reference_pp": 8.000000000000002
+        }
+      ],
+      "reference": "Married",
+      "reference_prevalence_pct": 12.0
+    },
+    "friend_circle": {
+      "rows": [
+        {
+          "category": "Yes",
+          "n": 3215,
+          "share_of_sample_pct": 72.02060931899642,
+          "positive": 773,
+          "negative": 2442,
+          "positive_prevalence_pct": 24.043545878693624,
+          "ci_low_pct": 22.597880167006153,
+          "ci_high_pct": 25.55116596179941,
+          "share_of_positive_cases_pct": 64.36303080766028,
+          "risk_ratio_vs_reference": 1.0,
+          "risk_ratio_low": 1.0,
+          "risk_ratio_high": 1.0,
+          "risk_difference_vs_reference_pp": 0.0
+        },
+        {
+          "category": "No",
+          "n": 1249,
+          "share_of_sample_pct": 27.979390681003586,
+          "positive": 428,
+          "negative": 821,
+          "positive_prevalence_pct": 34.267413931144915,
+          "ci_low_pct": 31.687175976360493,
+          "ci_high_pct": 36.94413030480832,
+          "share_of_positive_cases_pct": 35.63696919233972,
+          "risk_ratio_vs_reference": 1.4252229726860401,
+          "risk_ratio_low": 1.291713422800736,
+          "risk_ratio_high": 1.5725318681505889,
+          "risk_difference_vs_reference_pp": 10.22386805245129
+        }
+      ],
+      "reference": "Yes",
+      "reference_prevalence_pct": 24.043545878693624
+    },
+    "Family_background": {
+      "rows": [
+        {
+          "category": "Rich class",
+          "n": 671,
+          "share_of_sample_pct": 15.031362007168457,
+          "positive": 118,
+          "negative": 553,
+          "positive_prevalence_pct": 17.58569299552906,
+          "ci_low_pct": 14.891997459325243,
+          "ci_high_pct": 20.648418098400615,
+          "share_of_positive_cases_pct": 9.825145711906744,
+          "risk_ratio_vs_reference": 1.0,
+          "risk_ratio_low": 1.0,
+          "risk_ratio_high": 1.0,
+          "risk_difference_vs_reference_pp": 0.0
+        },
+        {
+          "category": "Middle class",
+          "n": 2642,
+          "share_of_sample_pct": 59.18458781362007,
+          "positive": 731,
+          "negative": 1911,
+          "positive_prevalence_pct": 27.668433005299015,
+          "ci_low_pct": 25.995947882286107,
+          "ci_high_pct": 29.405763884451773,
+          "share_of_positive_cases_pct": 60.865945045795165,
+          "risk_ratio_vs_reference": 1.573349029369122,
+          "risk_ratio_low": 1.3207368636432248,
+          "risk_ratio_high": 1.8742773343876724,
+          "risk_difference_vs_reference_pp": 10.082740009769953
+        },
+        {
+          "category": "Lower Middle class",
+          "n": 1151,
+          "share_of_sample_pct": 25.78405017921147,
+          "positive": 352,
+          "negative": 799,
+          "positive_prevalence_pct": 30.582102519548222,
+          "ci_low_pct": 27.988513064680138,
+          "ci_high_pct": 33.304875167461326,
+          "share_of_positive_cases_pct": 29.308909242298085,
+          "risk_ratio_vs_reference": 1.739033117848886,
+          "risk_ratio_low": 1.4446138983255912,
+          "risk_ratio_high": 2.09345638199973,
+          "risk_difference_vs_reference_pp": 12.996409524019159
+        }
+      ],
+      "reference": "Rich class",
+      "reference_prevalence_pct": 17.58569299552906
+    }
+  },
+  "cgpa_by_target": [
+    {
+      "group": "All",
+      "n": 4464,
+      "mean": 3.4127531362007164,
+      "sd": 0.38560464172102926,
+      "median": 3.49,
+      "q1": 3.15,
+      "q3": 3.7,
+      "min": 2.25,
+      "max": 4.0,
+      "iqr_outliers": 12
+    },
+    {
+      "group": "Depression=Yes",
+      "n": 1201,
+      "mean": 3.3515736885928393,
+      "sd": 0.4032124395904301,
+      "median": 3.42,
+      "q1": 3.0,
+      "q3": 3.67,
+      "min": 2.25,
+      "max": 4.0,
+      "iqr_outliers": 0
+    },
+    {
+      "group": "Depression=No",
+      "n": 3263,
+      "mean": 3.4352712228011035,
+      "sd": 0.3764860337239008,
+      "median": 3.5,
+      "q1": 3.2,
+      "q3": 3.74,
+      "min": 2.25,
+      "max": 4.0,
+      "iqr_outliers": 20
+    }
+  ],
+  "cgpa_bins": [
+    {
+      "bin": "<3.00",
+      "n": 587,
+      "share_of_sample_pct": 13.149641577060933,
+      "positive": 230,
+      "positive_prevalence_pct": 39.182282793867124,
+      "ci_low_pct": 35.31582963574322,
+      "ci_high_pct": 43.18940250326594
+    },
+    {
+      "bin": "3.00-3.49",
+      "n": 1674,
+      "share_of_sample_pct": 37.5,
+      "positive": 466,
+      "positive_prevalence_pct": 27.837514934289125,
+      "ci_low_pct": 25.743069617363766,
+      "ci_high_pct": 30.03344334819794
+    },
+    {
+      "bin": "3.50-3.74",
+      "n": 1166,
+      "share_of_sample_pct": 26.120071684587813,
+      "positive": 271,
+      "positive_prevalence_pct": 23.241852487135507,
+      "ci_low_pct": 20.90775253539964,
+      "ci_high_pct": 25.751686203500206
+    },
+    {
+      "bin": ">=3.75",
+      "n": 1037,
+      "share_of_sample_pct": 23.230286738351253,
+      "positive": 234,
+      "positive_prevalence_pct": 22.565091610414658,
+      "ci_low_pct": 20.12486046052423,
+      "ci_high_pct": 25.207832124118323
+    }
+  ],
+  "relationship_marital_crosstab": {
+    "Married": {
+      "Complicated": 23,
+      "In a Relationship": 501,
+      "Single": 201
+    },
+    "Separated": {
+      "Complicated": 30,
+      "In a Relationship": 50,
+      "Single": 40
+    },
+    "Unmarried": {
+      "Complicated": 151,
+      "In a Relationship": 906,
+      "Single": 2562
+    }
+  },
+  "friend_circle_odds_ratio_no_vs_yes": {
+    "odds_ratio": 1.6468982860960586,
+    "ci_low": 1.4287180280733347,
+    "ci_high": 1.89839696248791
+  },
+  "figures": [
+    "categorical_prevalence_with_ci.png",
+    "categorical_group_counts.png",
+    "cgpa_distribution_by_depression.png",
+    "cgpa_prevalence_by_band.png",
+    "predictor_effect_ranking.png"
+  ],
+  "verification": {
+    "checks": {
+      "row_count_match": true,
+      "column_count_match": true,
+      "header_match": true,
+      "missing_counts_match": true,
+      "target_counts_match": true
+    },
+    "csv_rows": 4464,
+    "csv_columns": 13,
+    "csv_missing": {
+      "Gender": 0,
+      "Age": 0,
+      "Family_background": 0,
+      "Relationship_status": 0,
+      "Marital_status": 0,
+      "Living_style": 0,
+      "Current_semester": 0,
+      "CGPA": 0,
+      "friend_circle": 0,
+      "Health_condition": 0,
+      "Cost_without_study": 0,
+      "Home_division": 0,
+      "Depression": 0
+    },
+    "csv_target": {
+      "Yes": 1201,
+      "No": 3263
+    }
+  },
+  "independent_group_checks": {
+    "Relationship_status_counts_match": true,
+    "Relationship_status_positive_match": true,
+    "Marital_status_counts_match": true,
+    "Marital_status_positive_match": true,
+    "friend_circle_counts_match": true,
+    "friend_circle_positive_match": true,
+    "CGPA_match": true,
+    "CGPA_sum": 15234.53,
+    "Family_background_counts_match": true,
+    "Family_background_positive_match": true
+  }
+}
